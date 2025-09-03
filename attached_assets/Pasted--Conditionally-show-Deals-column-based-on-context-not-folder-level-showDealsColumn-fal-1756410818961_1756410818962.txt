@@ -1,0 +1,77 @@
+// Conditionally show Deals column based on context (not folder level)
+  ...(showDealsColumn !== false ? [
+    {
+      accessorKey: "deals",
+      header: ({ column }: any) => (
+        <Button
+          variant="tableheader"
+          size="xs"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          data-testid="sort-deals"
+          className="max-w-[280px]"
+        >
+          Deals
+          <ArrowUpDown className="ml-2 h-3 w-3 opacity-0 group-hover:opacity-100" />
+        </Button>
+      ),
+      cell: ({ row }: any) => {
+        const file = row.original;
+
+        // Handle multiple deals if dealIds array exists
+        if (file.dealIds && file.dealIds.length > 0 && deals) {
+          const maxBadgesToShow = 3;
+          const dealBadges = file.dealIds.slice(0, maxBadgesToShow).map((dealId: string) => {
+            const deal = deals.find((d: any) => d.id === dealId);
+            return deal ? (deal.address || deal.name) : null;
+          }).filter(Boolean);
+
+          const remainingCount = file.dealIds.length - maxBadgesToShow;
+
+          return (
+            <div className="flex items-center gap-1 flex-wrap max-w-[280px]">
+              {dealBadges.map((dealText: string, index: number) => (
+                <Badge 
+                  key={index} 
+                  variant="outline" 
+                  className="text-xs text-gray-600 border-gray-300"
+                >
+                  {dealText.length > 12 ? `${dealText.substring(0, 12)}...` : dealText}
+                </Badge>
+              ))}
+              {remainingCount > 0 && (
+                <Badge 
+                  variant="outline" 
+                  className="text-xs text-gray-600 border-gray-300"
+                >
+                  +{remainingCount}
+                </Badge>
+              )}
+              {dealBadges.length === 0 && (
+                <span className="text-gray-400 text-sm">--</span>
+              )}
+            </div>
+          );
+        }
+
+        // Fallback to single deal handling for backward compatibility
+        let dealText = file.dealName;
+        if (!dealText && file.dealId && deals) {
+          const deal = deals.find((d: any) => d.id === file.dealId);
+          dealText = deal ? (deal.address || deal.name) : null;
+        }
+
+        return (
+          <div className="flex items-center gap-1 max-w-[280px]">
+            {dealText ? (
+              <Badge variant="outline" className="text-xs text-gray-600 border-gray-300">
+                {dealText.length > 12 ? `${dealText.substring(0, 12)}...` : dealText}
+              </Badge>
+            ) : (
+              <span className="text-gray-400 text-sm">--</span>
+            )}
+          </div>
+        );
+      },
+      size: 280, // Set column size to 280px max
+    }
+  ] : []),

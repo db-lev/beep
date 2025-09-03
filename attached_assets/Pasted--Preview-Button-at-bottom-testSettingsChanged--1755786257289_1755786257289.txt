@@ -1,0 +1,56 @@
+ {/* Preview Button at bottom */}
+                  {!testSettingsChanged && (
+                    <div className="p-3 border-t bg-muted/30">
+                      <Button
+                        variant="ghost"
+                        className="w-full text-muted-foreground"
+                        onClick={async () => {
+                          const share = testVaultShares.find((s: any) => s.lenderId === selectedTestLender.lender?.id);
+                          if (share) {
+                            try {
+                              const response = await fetch(`/api/vault-shares/${share.id}/generate-token`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  email: 'test@example.com',
+                                  expiresIn: 3600, // 1 hour test token
+                                }),
+                              });
+                              
+                              if (!response.ok) {
+                                throw new Error(`Failed to generate token: ${response.statusText}`);
+                              }
+                              
+                              const data = await response.json();
+                              const token = data.token;
+                              
+                              if (token) {
+                                window.open(`/v/${token}`, '_blank');
+                                toast({
+                                  title: "Test link generated",
+                                  description: `Opening vault as ${selectedTestLender.lender?.name}...`,
+                                });
+                              }
+                            } catch (error) {
+                              console.error('Error generating test token:', error);
+                              toast({
+                                title: "Error",
+                                description: "Failed to generate test link",
+                                variant: "destructive",
+                              });
+                            }
+                          } else {
+                            toast({
+                              title: "No vault share",
+                              description: "This lender doesn't have a vault share yet",
+                              variant: "destructive",
+                            });
+                          }
+                        }}
+                      >
+                        <Eye className="h-3 w-3 mr-2" />
+                        Preview as {selectedTestLender.lender?.name}
+                      </Button>
+                    </div>
+                  )}
+                </div>

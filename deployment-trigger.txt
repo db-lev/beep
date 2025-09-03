@@ -1,0 +1,11 @@
+Deployment Trigger File
+Created: 2025-08-17
+Purpose: Trigger new deployment to recreate production database
+
+This file exists to trigger a new deployment that should 
+automatically create a new production database.
+
+If deploying doesn't create a database:
+1. Make sure PostgreSQL is listed in your dependencies
+2. Ensure DATABASE_URL is referenced in your code
+3. Contact Replit support if database still doesn't appear

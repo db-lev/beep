@@ -1,0 +1,147 @@
+import { useQuery } from "@tanstack/react-query";
+import { LendersGrid } from "@/components/lenders/LendersGrid";
+import { useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Search, Building2 } from "lucide-react";
+import { useState } from "react";
+import { Lender } from "@shared/schema";
+
+export default function MarketPage() {
+  const [location, navigate] = useLocation();
+  const [searchTerm, setSearchTerm] = useState("");
+  const [activeTab, setActiveTab] = useState("directory");
+  const [searchMode, setSearchMode] = useState("name");
+
+  const { data: lenders, isLoading } = useQuery<Lender[]>({
+    queryKey: ["/api/lenders"],
+  });
+
+  // Filter lenders based on search term and mode
+  const filteredLenders = lenders?.filter((lender) => {
+    if (!searchTerm) return true;
+    
+    const searchLower = searchTerm.toLowerCase();
+    
+    if (searchMode === "name") {
+      return lender.name.toLowerCase().includes(searchLower);
+    } else if (searchMode === "focus") {
+      return (
+        lender.headquarterCity?.toLowerCase().includes(searchLower) ||
+        lender.headquarterState?.toLowerCase().includes(searchLower) ||
+        lender.types?.some((type) => type.toLowerCase().includes(searchLower)) ||
+        lender.generalDescription?.toLowerCase().includes(searchLower)
+      );
+    }
+    return true;
+  }) || [];
+
+  const handleLenderClick = (lender: Lender) => {
+    console.log("Clicked lender:", lender.name);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center space-y-4">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p className="text-muted-foreground">Loading lenders...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Top Navigation Tabs - Using Deal Page Ghost Button Style */}
+      <div className="bg-card">
+        <div className="px-6 py-4">
+          <div className="flex space-x-2">
+            <Button 
+              variant={activeTab === "directory" ? "secondary" : "ghost"} 
+              size="sm"
+              className={`${activeTab === "directory" ? "text-gray-900" : "text-gray-500 hover:text-gray-700"} whitespace-nowrap`}
+              onClick={() => setActiveTab("directory")}
+              data-testid="tab-directory"
+            >
+              Directory
+            </Button>
+            <Button 
+              variant={activeTab === "recent" ? "secondary" : "ghost"} 
+              size="sm"
+              className={`${activeTab === "recent" ? "text-gray-900" : "text-gray-500 hover:text-gray-700"} whitespace-nowrap`}
+              onClick={() => setActiveTab("recent")}
+              data-testid="tab-recent"
+            >
+              Recent Terms
+            </Button>
+            <Button 
+              variant={activeTab === "pulse" ? "secondary" : "ghost"} 
+              size="sm"
+              className={`${activeTab === "pulse" ? "text-gray-900" : "text-gray-500 hover:text-gray-700"} whitespace-nowrap`}
+              onClick={() => setActiveTab("pulse")}
+              data-testid="tab-pulse"
+            >
+              Pulse Items
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* Directory Content */}
+      {activeTab === "directory" && (
+        <div className="px-6 py-4 space-y-4">
+          {/* Search Tabs and Input */}
+          <div className="flex flex-row gap-4 items-center">
+            <Tabs value={searchMode} onValueChange={setSearchMode}>
+              <TabsList>
+                <TabsTrigger value="name" data-testid="search-by-name">Search By Name</TabsTrigger>
+                <TabsTrigger value="focus" data-testid="search-by-focus">Search By Lender Focus</TabsTrigger>
+              </TabsList>
+            </Tabs>
+            
+            <div className="relative max-w-md flex-1">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+              <Input
+                placeholder={searchMode === "name" ? "Search lenders by name..." : "Search by location, type, or focus..."}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+                data-testid="search-input"
+              />
+            </div>
+          </div>
+
+          {/* Lenders Grid */}
+          <LendersGrid 
+            lenders={filteredLenders} 
+            onLenderClick={handleLenderClick}
+          />
+        </div>
+      )}
+
+      {/* Recent Terms Content */}
+      {activeTab === "recent" && (
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="text-center">
+            <Building2 className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+            <h3 className="text-lg font-medium text-foreground mb-2">Recent Terms</h3>
+            <p className="text-muted-foreground">Recent term sheets and negotiations will appear here</p>
+          </div>
+        </div>
+      )}
+
+      {/* Pulse Items Content */}
+      {activeTab === "pulse" && (
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="text-center">
+            <Building2 className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
+            <h3 className="text-lg font-medium text-foreground mb-2">Pulse Items</h3>
+            <p className="text-muted-foreground">Market insights and lender updates will appear here</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

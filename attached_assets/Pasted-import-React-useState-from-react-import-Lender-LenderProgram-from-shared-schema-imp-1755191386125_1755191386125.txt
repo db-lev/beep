@@ -1,0 +1,172 @@
+import React, { useState } from "react";
+import { Lender, LenderProgram } from "@shared/schema";
+import { useQuery } from "@tanstack/react-query";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerTrigger,
+  DrawerTitle,
+  DrawerDescription,
+} from "@/components/ui/drawer";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { LenderCompanyAvatar } from "./LenderCard";
+import { humanReadable } from "./LenderCard";
+import { MapPin, Building, CheckCircle, ChevronDown, TrendingUp } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+
+interface LenderDetailDrawerProps {
+  lender: Lender;
+  children: React.ReactNode;
+  defaultTab?: string;
+}
+
+interface ProgramCardProps {
+  program: LenderProgram;
+}
+
+function ProgramCard({ program }: ProgramCardProps) {
+  const formatLoanSize = (options: { min?: number | null, max?: number | null }) => {
+    const { min, max } = options;
+    if (!min && !max) return "MISSING";
+    if (!min) return `Up to $${(max! / 1000000).toFixed(0)}M`;
+    if (!max) return `From $${(min / 1000000).toFixed(0)}M`;
+    return `$${(min / 1000000).toFixed(0)}M-$${(max / 1000000).toFixed(0)}M`;
+  };
+
+  const formatLoanTypes = (loanTypes?: string[] | null) => {
+    if (!loanTypes || loanTypes.length === 0) return "MISSING";
+    const filtered = loanTypes.filter(Boolean);
+    return filtered.map(type => humanReadable(type)).join(", ");
+  };
+
+  const isDraftProgram = program.status === "draft";
+  const lenderName = "MISSING"; // As requested - missing data from our schema
+
+  // Description list items with "MISSING" for unavailable data
+  const descriptionListItems = [
+    { 
+      label: 'Property Location', 
+      values: program.sponsorStates?.filter(Boolean) || []
+    },
+    {
+      label: 'Asset Types',
+      values: program.assetTypeNames?.filter(Boolean) || [],
+    },
+    { 
+      label: 'Recourse Types', 
+      values: program.recourseTypes?.filter(Boolean).map(type => humanReadable(type)) || []
+    },
+    { 
+      label: 'Capital Source', 
+      values: program.capitalSourceType ? [humanReadable(program.capitalSourceType)] : []
+    },
+    {
+      label: 'Positions',
+      values: program.positions?.filter(Boolean).map(pos => humanReadable(pos)) || []
+    },
+    {
+      label: 'Depository Requirement',
+      values: program.depositoryRequirement ? [humanReadable(program.depositoryRequirement)] : []
+    }
+  ].filter(item => item.values.length > 0); // Only show sections with data
+
+  return (
+    <TooltipProvider>
+      <div className="group bg-muted flex flex-col rounded-2xl border shadow-md transition-all lg:flex-row">
+        {/* Left section - matching production structure */}
+        <dl className="relative flex flex-col items-center gap-2 rounded-t-2xl bg-accent px-4 py-8 transition-colors lg:w-64 lg:rounded-none lg:rounded-l-2xl">
+          <dt className="sr-only">Title</dt>
+          <dd className="text-center font-semibold">
+            {program.title}
+          </dd>
+          <div className="flex flex-col gap-1 text-center text-sm text-muted-foreground">
+            <dt className="sr-only">Loan Types</dt>
+            <dd>{formatLoanTypes(program.loanTypes)}</dd>
+            <dt className="sr-only">Loan Amounts</dt>
+            <dd>
+              {formatLoanSize({
+                min: program.minLoanAmount,
+                max: program.maxLoanAmount,
+              })}
+            </dd>
+          </div>
+          {isDraftProgram ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <Badge variant="secondary">Compiled from transactional data</Badge>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>This program is based on public data and is pending verification by {lenderName}</p>
+              </TooltipContent>
+            </Tooltip>
+          ) : (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div>
+                  <Badge variant="default" className="gap-1">
+                    <CheckCircle size={12} />
+                    Verified Program
+                  </Badge>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>This program has been verified by {lenderName}</p>
+              </TooltipContent>
+            </Tooltip>
+          )}
+        </dl>
+        
+        {/* Right section - description list matching production */}
+        <dl className="flex flex-1 flex-col divide-y p-4">
+          {descriptionListItems.map((item, i) => (
+            <div
+              key={i}
+              className="flex items-baseline justify-between gap-2 py-2 first:pt-0 last:pb-0"
+            >
+              <dt className="text-start text-xs text-muted-foreground">
+                {item.label}
+              </dt>
+              <dd className="flex flex-wrap gap-1">
+                {item.values.slice(0, 2).map((value, idx) => (
+                  <Badge key={idx} variant="secondary" className="text-xs bg-tan-100">
+                    {value}
+                  </Badge>
+                ))}
+                {item.values.length > 2 && (
+                  <Badge variant="secondary" className="text-xs bg-tan-100">
+                    +{item.values.length - 2}
+                  </Badge>
+                )}
+              </dd>
+            </div>
+          ))}
+          
+          {/* Add missing data sections that would show "MISSING" */}
+          {descriptionListItems.length === 0 && (
+            <div className="py-4 text-center text-sm text-muted-foreground">
+              Program details not available
+            </div>
+          )}
+        </dl>
+      </div>
+    </TooltipProvider>
+  );
+}
+
+function ProgramsTab({ lenderId }: { lenderId: string }) {
+  const { data: programs = [], isLoading, error } = useQuery<LenderProgram[]>({
+    queryKey: ['/api/lenders', lenderId, 'programs'],
+  });
+
+  if (isLoading) {
+    return <div className="p-8">Loading programs...</div>;
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center p-8 text-center">

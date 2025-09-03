@@ -1,0 +1,20 @@
+Please go THOROUGHLY review the files table cpmponent and the vault files table component that you JUST created. When I told you to make a dedicated vault-files-table component literally weeks ago ans you swore you did. DO NOT CODE. Read. Plan. Invesitgate. THOROUGHLY
+
+Review THOROUGHLY and give me an assessment of everything that can and should be cleaned up. Looking at the file, I think you have WAY. WAY. WAY. over complicated it. This is the only logic:
+
+Cell 1: Shows the file icon, file name, and created-data (either uploaded by name, or from email and by name). For email attatchments there is a paperclip icon. This column probably does have the most condioinaity assoicated with it. Also different for folders because it shows count of files in it.
+Cell 2: Type: This is auto-tagged when you upload, and clickable. We dont need logic of when to show and hide it. It doesnt show for folders, but thats because folders DO NOT have a type.
+Cell 3: Mdified- basic text.
+Cell 4: Access: Shared / Oublic / Private with icons and tooltips.
+Cell 5: Deals: Badge of deals because files can be on NO deals or MANY DEALS. Not shown for folders. Not that complicated....not sure why the code for this looks so overly complex.
+-- This is ONLY hidden when its on a specific Deals Resources page, because you are looking at a specific deal, there's no point in showing that it is on that deal while looking at a deal.
+Cell 6: AI: IF AI, its supposed to show a chip here. Our interaction of that chip works well. If not AI, we dont show the chip. Thats it, not that complex.
+Cell 7: Action buttons that appear on Hover: For now its just the 3 dots button.
+FOR THE VAULT TABLE:
+It is MUCH simpler. I LITERALLY uploaded the file from my other branch and you still fucked it up. Its just an unbelievably simple minimal table:
+
+Cell 1: File PNG icon is EVEN SMaller. Filename, then file size and doc type are in a flex-row beneath the file name.
+Cell 2, or Cell 2 & 3 depending on how you did it: A download button that always shows, and a preview icon button that only sows when hovering the row.
+Anything else within that is over complicated.
+
+The TABLE is suposed to be a ShadCN table component, https://ui.shadcn.com/docs/components/data-table. We use the SAME style table on EVERY PAGE with a table. I created a custom button for the headers so that on hover we show an up/down icon for headers that are sortable, otherwise it should just be formatted with the same styling text but NOT a button. But for some reason, EVERYTIME i go look at another table on another page, theres fucked up shit. Theres table headers that are way too big, theres borders around the table, theres all sorts of custom styling. For the love of god please clean this up, make it an actual fucking component, and then we need to go standardize and clean up all other tables.

@@ -1,0 +1,11 @@
+### Domain Model Refresh:
+
+To discuss and align on timeline, it’s important we’re all aligned on what’s-what. Here’s a quick refresher on how we’ve defined the domain of “~Vault”:
+
+- **Central Storage:** Outside the workflow of sharing files with external parties, which is the driving force for Vault, there’s a huge need for File Management and a Central Drive. To make file sharing easy, we need to give users the ability to easily find files, re-use files across deals and vaults, share files internally, and more. A first-class Files product can and should exist regardless of what we develop with Vaults (file sharing) and Closing Checklists.
+- **Vaults**: Secure file transfer for deals - also known as data rooms, war rooms, or our existing "Deal Room" product. Vault is the shareable, secure room allowing lenders, sponsors, and external parties to access specific deal details - primarily files.
+- **Closing Checklist**: This may have been one of the initial drivers for “Vault”, but in our proposed model, Checklist isn’t necessarily a part of vault. As a member of the CRE workflow, you have *files* that have to be shared and organized in your org, and *vaults* for sharing files with external parties. This can all happen without a need for a Checklist.
+    
+    But a Closing Checklist is an important feature Lev wants to offer. Today Lev’s product enables everything to term-sheet-accepted. For Lev to offer even more value, we need to not only help *Connect with Lenders*, but *Close with Lenders*. The Closing Checklist will allow brokers and sponsors to easily manage the closing process to ensure fast closing. Why is it related?— because a majority of a Lenders Closing Checklist is the collection, review, and approval of files. 
+    
+- **Lender Portal (External View of Vaults)**: All of the above features live in Levs core app. The final layer is creating a first class Lender-facing product. A great experience for viewing Vaults, being alerted of Lev, accessing all Vaults.

@@ -1,0 +1,69 @@
+You have several good options for customizing the table for file requests:
+
+Option 1: **Conditional Column Rendering** (Recommended)
+
+- Keep the same table component but conditionally change column headers and cell content based on the active filter
+- When "Requests" tab is active, dynamically swap:
+    - "Type" → Shows document type badges
+    - "Modified" → "Sent At"
+    - "Activity" → "Status"
+    - Name cell shows "Request to {name}" with "Requested by {user}"
+    - Action buttons become "Send Again" and "Cancel"
+
+**Pros**: Maintains single source of truth, smooth transitions, less code duplication
+
+**Cons**: More complex conditional logic in one component
+
+Option 2: **Separate Column Definitions**
+
+- Create two different column definition arrays (one for files, one for requests)
+- Switch between them based on active filter
+- Share common columns where possible
+
+**Pros**: Cleaner separation of concerns, easier to maintain different layouts
+
+**Cons**: Some code duplication for shared columns
+
+Option 3: **Separate Table Component**
+
+- Create a dedicated `FileRequestsTable` component
+- Switch between tables based on active filter
+
+**Pros**: Complete independence, can diverge more in the future
+
+**Cons**: Most code duplication, harder to maintain consistency
+
+Option 4: **Column Transformer Pattern**
+
+- Keep base columns but apply transformation functions based on context
+- Transform headers, cells, and actions through a mapping layer
+
+**Pros**: Very flexible, easy to add more variations later
+
+**Cons**: More abstraction layers
+
+**My recommendation**: **Option 1** - It keeps everything unified while giving you the flexibility to customize the display. The table already has the structure to handle this since it's filtering data based on the active tab.
+
+Would you like me to implement Option 1, or would you prefer a different approach?
+
+You're absolutely right! I was overcomplicating it. File requests are fundamentally different - they're not files at all, they're requests for files. Different data source, different purpose, different actions.
+
+Option 3 makes much more sense:
+
+- **File requests** come from `/api/deals/{dealId}/file-requests`
+- **Files** come from `/api/deals/{dealId}/files`
+- They have completely different data structures and behaviors
+- A file request doesn't "open" like a file - it shows request details
+- The actions are different (Send Again/Cancel vs Open/Download)
+
+Creating a separate `FileRequestsTable` component is cleaner and more maintainable. We can:
+
+1. Create a dedicated table component for file requests
+2. Switch between `FilesDataTable` and `FileRequestsTable` based on the active tab
+3. Each table handles its own data and logic independently
+
+This approach is actually simpler and avoids all the conditional complexity. Let me implement a separate FileRequestsTable component for you.
+
+Edited client/src/components/vault/file-requests-table.tsx
+
+Now let me integrate this new table into the deal-resources-container component to switch between tables based on the active filter:

@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1754330172470,
+      "tag": "0000_eager_arclight",
+      "breakpoints": true
+    }
+  ]
+}

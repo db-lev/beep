@@ -1,0 +1,139 @@
+// Simplified columns for vault view (external view)
+const getVaultColumns = (
+  onFileClick?: (file: FileData) => void
+): ColumnDef<FileData>[] => {
+  const vaultColumns: ColumnDef<FileData>[] = [
+    // Name column with file size (no "uploaded by" for vault view)
+    {
+      accessorKey: "name",
+      header: ({ column }) => (
+        <Button
+          variant="tableheader"
+          size="xs"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          data-testid="sort-name"
+        >
+          Name
+          <ArrowUpDown className="ml-2 h-3 w-3 opacity-0 group-hover:opacity-100" />
+        </Button>
+      ),
+      cell: ({ row }) => {
+        const file = row.original;
+        return (
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 flex items-center justify-center flex-shrink-0 relative">
+              {file.isSponsorFolder ? (
+                <FolderSponsorIcon className="w-8 h-8" />
+              ) : file.isTypeFolder ? (
+                <FolderFilteredIcon className="w-8 h-8" />
+              ) : file.isDealFolder ? (
+                <FolderBuildingIcon className={`w-8 h-8 ${file.isEmpty ? 'opacity-50' : ''}`} />
+              ) : (
+                <FileIconComponent 
+                  type={file.type} 
+                  className="w-8 h-8" 
+                  url={file.url || undefined}
+                />
+              )}
+            </div>
+            <div className="min-w-0 flex-1">
+              <h3 
+                className="font-medium text-gray-700 truncate hover:text-teal-600 cursor-pointer transition-colors" 
+                onClick={() => onFileClick?.(file)}
+                data-testid={`file-name-${file.id}`}
+                title={file.name}
+              >
+                {file.name}
+              </h3>
+              {/* File size or folder count - NO uploaded by info for vault view */}
+              <p className="text-sm text-gray-500">
+                {file.isCategory || file.isFolder || file.isDealFolder || file.isTypeFolder
+                  ? file.size // Shows "X files"
+                  : file.size || "--"}
+              </p>
+            </div>
+          </div>
+        );
+      },
+    },
+    // Type column
+    {
+      accessorKey: "documentType",
+      header: ({ column }) => (
+        <Button
+          variant="tableheader"
+          size="xs"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          data-testid="sort-type"
+        >
+          Type
+          <ArrowUpDown className="ml-2 h-3 w-3 opacity-0 group-hover:opacity-100" />
+        </Button>
+      ),
+      cell: ({ row }) => {
+        const file = row.original;
+        
+        // For folders, show folder type
+        if (file.isFolder || file.isCategory || file.isDealFolder || file.isTypeFolder) {
+          return <span className="text-gray-500 text-sm">Folder</span>;
+        }
+        
+        // For files, show document type
+        return (
+          <span className="text-gray-600 text-sm">
+            {file.documentType || file.type || "Document"}
+          </span>
+        );
+      },
+    },
+    // Actions column - just download and preview on hover
+    {
+      id: "actions",
+      enableHiding: false,
+      cell: ({ row }) => {
+        const file = row.original;
+        
+        // Don't show actions for folders
+        if (file.isFolder || file.isCategory || file.isDealFolder || file.isTypeFolder) {
+          return null;
+        }
+        
+        return (
+          <div className="flex items-center justify-end gap-1">
+            {/* Preview icon - visible on hover */}
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
+              onClick={(e) => {
+                e.stopPropagation();
+                onFileClick?.(file);
+              }}
+              data-testid={`button-preview-${file.id}`}
+            >
+              <Eye className="w-4 h-4" />
+            </Button>
+            {/* Download icon - always visible */}
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8"
+              onClick={(e) => {
+                e.stopPropagation();
+                // Handle download
+                if (file.url) {
+                  window.open(file.url, '_blank');
+                }
+              }}
+              data-testid={`button-download-${file.id}`}
+            >
+              <Download className="w-4 h-4" />
+            </Button>
+          </div>
+        );
+      },
+    },
+  ];
+  
+  return vaultColumns;
+};

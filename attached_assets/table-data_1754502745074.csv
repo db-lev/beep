@@ -1,0 +1,125 @@
+﻿id,inserted_at,updated_at,document_type,document_scope,is_visible,document_request_type
+1,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,A/R Aging Report,deal,true,recommended
+297,2025-03-06T22:16:19.000Z,2025-03-06T22:16:19.000Z,Deal Book Image,deal_book,true,supporting
+7,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,"Certificate Of Good Standing ",borrower,true,recommended
+8,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Construction Or Renovation Budget,deal,true,recommended
+9,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Current Rent Roll,deal,true,recommended
+13,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Form 4506,borrower,true,recommended
+18,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Lease Agreements,deal,true,recommended
+19,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Letter Of Intent (LOI),deal,true,recommended
+27,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Property Bank Statement,deal,true,recommended
+35,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Sources And Uses,deal,true,recommended
+36,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Sponsor/Principal Bank Statement,borrower,true,recommended
+37,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Term Sheet,deal,true,recommended
+39,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Upcoming Capex Breakdown,deal,true,recommended
+40,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Utility Bill,deal,true,recommended
+43,2021-07-07T02:23:23.000Z,2021-07-07T02:23:23.000Z,Other,deal,true,recommended
+30,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Property Tax Bill,deal,true,recommended
+20,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Offering Memorandum (OM) / Project Overview,deal,true,recommended
+83,2021-10-05T19:51:13.000Z,2021-10-05T19:51:13.000Z,Lev Advisory Invoice,deal,true,recommended
+84,2021-10-05T21:13:04.000Z,2021-10-05T21:13:04.000Z,Title,deal,true,recommended
+85,2021-10-05T21:13:24.000Z,2021-10-05T21:13:24.000Z,Title Commitment,deal,true,recommended
+88,2021-10-05T21:17:58.000Z,2021-10-05T21:17:58.000Z,Principal/Sponsor's Passport,borrower,true,recommended
+89,2021-10-05T21:23:36.000Z,2021-10-05T21:23:36.000Z,Loan Application,deal,true,recommended
+90,2021-10-06T20:42:52.000Z,2021-10-06T20:42:52.000Z,EIN Letter,deal,true,recommended
+91,2021-10-11T18:33:39.000Z,2021-10-11T18:33:39.000Z,Certificate of Liability Insurance,deal,true,recommended
+92,2021-10-11T18:34:11.000Z,2021-10-11T18:34:11.000Z,Evidence of Property Insurance,deal,true,recommended
+103,2021-10-19T20:49:30.000Z,2021-10-19T20:49:30.000Z,Zoning Report,deal,true,recommended
+23,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Personal Financial Statement (PFS),borrower,true,recommended
+4,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Articles Of Organization/Incorporation,borrower,true,recommended
+96,2021-10-11T19:23:47.000Z,2021-10-11T19:23:47.000Z,LLC Filing Receipt,deal,true,recommended
+98,2021-10-11T19:34:53.000Z,2021-10-11T19:34:53.000Z,Phase I Environmental Questionnaire,deal,true,recommended
+101,2021-10-14T17:08:30.000Z,2021-10-14T17:08:30.000Z,TIC Agreement,deal,true,recommended
+102,2021-10-18T16:40:31.000Z,2021-10-18T16:40:31.000Z,Proforma,deal,true,recommended
+5,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Sponsor Bio,borrower,true,recommended
+104,2021-10-21T13:56:53.000Z,2021-10-21T13:56:53.000Z,Occupancy History,deal,true,recommended
+106,2021-10-25T17:16:23.000Z,2021-10-25T17:16:23.000Z,Phase II Environmental,deal,true,recommended
+21,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Operating Agreement,borrower,true,recommended
+107,2021-10-26T16:00:20.000Z,2021-10-26T16:00:20.000Z,Trust Documents / Agreement,borrower,true,recommended
+111,2021-10-26T16:19:08.000Z,2021-10-26T16:19:08.000Z,Certificate of Formation,borrower,true,recommended
+112,2021-10-26T16:30:21.000Z,2021-10-26T16:30:21.000Z,Verification of Liquidity,borrower,true,recommended
+113,2021-10-26T16:45:11.000Z,2021-10-26T16:45:11.000Z,1031 Exchange Documents,deal,true,recommended
+114,2021-10-26T17:03:03.000Z,2021-10-26T17:03:03.000Z,SNDA,deal,true,recommended
+12,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Estoppel Certificate,deal,true,recommended
+115,2021-10-26T17:12:27.000Z,2021-10-26T17:12:27.000Z,Title Insurance,deal,true,recommended
+116,2021-10-26T17:50:10.000Z,2021-10-26T17:50:10.000Z,Credit Authorization Form,deal,true,recommended
+117,2021-10-26T17:50:34.000Z,2021-10-26T17:50:34.000Z,Borrower/Sponsor Principal Litigation Form,deal,true,recommended
+120,2021-10-27T16:54:36.000Z,2021-10-27T16:54:36.000Z,Maintenance Call Logs,deal,true,recommended
+121,2021-10-27T16:54:59.000Z,2021-10-27T16:54:59.000Z,Property Management Agreement,deal,true,recommended
+122,2021-10-28T17:13:25.000Z,2021-10-28T17:13:25.000Z,Financing Package,deal,true,recommended
+124,2021-10-28T21:38:27.000Z,2021-10-28T21:38:27.000Z,Summary of Sponsor Equity / Total Capitalization,deal,true,recommended
+127,2021-11-03T21:26:57.000Z,2021-11-03T21:26:57.000Z,Service Maintenance Contracts,deal,true,recommended
+16,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Form W9 Individual,borrower,true,recommended
+128,2021-11-04T14:55:23.000Z,2021-11-04T14:55:23.000Z,Form W9 LLC,borrower,true,recommended
+129,2021-11-04T22:55:34.000Z,2021-11-04T22:55:34.000Z,Tenant Financials,deal,true,recommended
+130,2021-11-04T22:56:18.000Z,2021-11-04T22:56:18.000Z,Sublease Agreement,deal,true,recommended
+131,2021-11-08T22:24:29.000Z,2021-11-08T22:24:29.000Z,HUD/Settlement Statement,deal,true,recommended
+38,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Trailing 12 (TTM / T-12) Operating Statement/P&L,deal,true,recommended
+132,2021-11-11T15:50:00.000Z,2021-11-11T15:50:00.000Z,Underwriting/Financial Model,deal,true,recommended
+133,2021-11-11T17:43:12.000Z,2021-11-11T17:43:12.000Z,Certificate of Occupancy,deal,true,recommended
+134,2021-11-17T16:43:25.000Z,2021-11-17T16:43:25.000Z,Payoff Letter from Existing Lender,deal,true,recommended
+25,2021-07-06T21:48:30.000Z,2021-07-06T21:48:30.000Z,Principal/Sponsor's Driver License,borrower,true,recommended
+168,2021-12-07T17:28:01.000Z,2023-09-18T21:51:53.000Z,Zoning Report Invoice,deal,false,recommended
+32,2021-07-06T21:48:30.000Z,2023-09-18T21:51:49.000Z,Purchase And Sale Agreement (PSA),deal,true,recommended
+118,2021-10-26T17:50:55.000Z,2023-09-18T21:51:53.000Z,Entity Principal Litigation Form,deal,false,recommended
+97,2021-10-11T19:24:25.000Z,2023-09-18T21:51:53.000Z,Void Check,deal,false,recommended
+14,2021-07-06T21:48:30.000Z,2023-09-18T21:51:53.000Z,Form 8821,borrower,false,recommended
+2,2021-07-06T21:48:30.000Z,2024-05-07T21:37:44.000Z,ALTA Property Survey,deal,true,supporting
+3,2021-07-06T21:48:30.000Z,2024-05-07T21:37:44.000Z,Appraisal,deal,true,supporting
+24,2021-07-06T21:48:30.000Z,2024-05-07T21:37:44.000Z,Phase I Environmental,deal,true,supporting
+28,2021-07-06T21:48:30.000Z,2024-05-07T21:37:44.000Z,Property Conditions Report,deal,true,supporting
+29,2021-07-06T21:48:30.000Z,2024-05-07T21:37:44.000Z,Property Photos / Renderings,deal,true,supporting
+33,2021-07-06T21:48:30.000Z,2024-05-07T21:37:44.000Z,Historical Capital Improvements,deal,true,supporting
+171,2021-12-17T17:23:53.000Z,2021-12-17T17:23:53.000Z,Reliance Letter,deal,true,recommended
+176,2022-01-04T19:16:47.000Z,2022-01-04T19:16:47.000Z,Beneficial Ownership Certification,deal,true,recommended
+179,2022-01-12T23:14:51.000Z,2022-01-12T23:14:51.000Z,Letter of Explanation,deal,true,recommended
+180,2022-01-19T14:41:19.000Z,2022-01-19T14:41:19.000Z,Closing Protection Letter,deal,true,recommended
+185,2022-03-24T15:07:01.000Z,2022-03-24T15:07:01.000Z,Lease Up Schedule,deal,true,recommended
+186,2022-04-05T22:00:06.000Z,2022-04-05T22:00:06.000Z,Draw Schedule,deal,true,recommended
+188,2022-04-05T22:01:18.000Z,2022-04-05T22:01:18.000Z,Borrower Track Record,borrower,true,recommended
+190,2022-04-14T19:57:10.000Z,2022-04-14T19:57:10.000Z,Guarantor P&L,borrower,true,recommended
+191,2022-04-14T19:57:37.000Z,2022-04-14T19:57:37.000Z,Guarantor Balance Sheet,borrower,true,recommended
+227,2022-07-25T15:46:47.000Z,2022-07-25T15:46:47.000Z,Business Financials,deal,true,recommended
+231,2022-08-09T23:21:11.000Z,2022-08-09T23:21:11.000Z,KYC Report,borrower,true,recommended
+232,2022-08-16T15:57:37.000Z,2022-08-16T15:57:37.000Z,Business License,deal,true,recommended
+233,2022-08-16T15:58:23.000Z,2022-08-16T15:58:23.000Z,Unit Mix Summary,deal,true,recommended
+86,2021-10-05T21:13:45.000Z,2023-09-18T21:51:53.000Z,Phase I Environmental Invoice,deal,false,recommended
+237,2022-09-07T14:16:43.000Z,2022-09-07T14:16:43.000Z,Lease Amendments,deal,true,recommended
+240,2022-10-07T17:53:05.000Z,2022-10-07T17:53:05.000Z,General Contactor Contract,deal,true,recommended
+242,2022-10-07T17:53:44.000Z,2022-10-07T17:53:44.000Z,Architectural Contract,deal,true,recommended
+243,2022-10-07T17:54:04.000Z,2022-10-07T17:54:04.000Z,Engineering Contract,deal,true,recommended
+244,2022-10-07T17:54:22.000Z,2022-10-07T17:54:22.000Z,Permits,deal,true,recommended
+246,2022-10-07T18:00:44.000Z,2022-10-07T18:00:44.000Z,Franchise Agreement,deal,true,recommended
+248,2022-10-07T18:03:29.000Z,2022-10-07T18:03:29.000Z,Hospitality Third Party Contracts,deal,true,recommended
+249,2022-11-16T19:24:18.000Z,2022-11-16T19:24:18.000Z,Loan Documents,deal,true,recommended
+265,2023-04-25T18:39:09.000Z,2023-04-25T18:39:09.000Z,K-1s,borrower,true,recommended
+267,2023-06-27T21:58:12.000Z,2023-06-27T21:58:12.000Z,Countersigned LOI,deal,true,recommended
+236,2022-08-16T15:59:29.000Z,2022-08-16T15:59:29.000Z,STR Report,deal,true,recommended
+268,2023-09-18T21:51:49.000Z,2023-09-18T21:51:49.000Z,Profit & Loss (P&L),deal,true,recommended
+269,2023-09-18T21:51:49.000Z,2023-09-18T21:51:49.000Z,Trailing 12 (TTM / T-12),deal,true,recommended
+34,2021-07-06T21:48:30.000Z,2023-09-18T21:51:49.000Z,Schedule of Real Estate Owned (SREO),borrower,true,recommended
+22,2021-07-06T21:48:30.000Z,2023-09-18T21:51:49.000Z,Organizational Chart,borrower,true,recommended
+187,2022-04-05T22:00:35.000Z,2023-09-18T21:51:49.000Z,General Contractor GC Bio,deal,true,recommended
+100,2021-10-13T15:35:38.000Z,2023-09-18T21:51:50.000Z,Lease Abstract,deal,true,recommended
+99,2021-10-13T15:33:40.000Z,2023-09-18T21:51:50.000Z,Security Deposit,deal,true,recommended
+230,2022-07-25T15:51:33.000Z,2023-09-18T21:51:50.000Z,Tenant Sales,deal,true,recommended
+270,2023-09-18T21:51:50.000Z,2023-09-18T21:51:50.000Z,Operating Statement,deal,true,recommended
+271,2023-09-18T21:51:50.000Z,2023-09-18T21:51:50.000Z,Business Tax Returns,deal,true,recommended
+272,2023-09-18T21:51:51.000Z,2023-09-18T21:51:51.000Z,Principal/Guarantor Tax Returns,deal,true,recommended
+273,2023-09-18T21:51:51.000Z,2023-09-18T21:51:51.000Z,Property Tax Returns,deal,true,recommended
+105,2021-10-22T18:02:29.000Z,2023-09-18T21:51:53.000Z,Lev Advisory Agreement,deal,false,recommended
+87,2021-10-05T21:14:42.000Z,2023-09-18T21:51:53.000Z,ALTA Property Survey Invoice,deal,false,recommended
+6,2021-07-06T21:48:30.000Z,2023-09-18T21:51:53.000Z,Cash Flow Statement,deal,false,recommended
+119,2021-10-26T21:13:53.000Z,2023-09-18T21:51:53.000Z,Customer Information Form,deal,false,recommended
+170,2021-12-13T20:12:19.000Z,2023-09-18T21:51:53.000Z,Resolution,deal,false,recommended
+177,2022-01-04T19:17:04.000Z,2023-09-18T21:51:53.000Z,Desktop RSRA Report,deal,false,recommended
+241,2022-10-07T17:53:29.000Z,2023-09-18T21:51:53.000Z,Scope of Work,deal,false,recommended
+174,2021-12-24T15:19:48.000Z,2023-09-18T21:51:53.000Z,Near Term Deferred Maintenance,deal,false,recommended
+235,2022-08-16T15:59:04.000Z,2023-09-18T21:51:53.000Z,List of Park-Owned Homes,deal,false,recommended
+173,2021-12-24T15:18:45.000Z,2023-09-18T21:51:53.000Z,COVID-Related Deferments and Abatements,deal,false,recommended
+234,2022-08-16T15:58:49.000Z,2023-09-18T21:51:53.000Z,List of Air-Conditioned vs Non-AC units,deal,false,recommended
+239,2022-10-07T17:52:42.000Z,2023-09-18T21:51:53.000Z,General Contractor Bio,deal,false,recommended
+172,2021-12-22T19:45:48.000Z,2024-05-07T21:37:44.000Z,Existing Debt,deal,true,supporting
+123,2021-10-28T21:38:04.000Z,2024-05-07T21:37:44.000Z,Market Analysis,deal,true,supporting
+135,2021-12-03T19:17:38.000Z,2024-05-07T21:37:44.000Z,Sale and Lease Comps,deal,true,supporting
+245,2022-10-07T17:54:45.000Z,2024-05-07T21:37:44.000Z,Site Plan,deal,true,supporting

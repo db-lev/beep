@@ -1,0 +1,11 @@
+Hekp me design architecture and structure for our files. Our files and folders database is currently set up well for the use case of people uploading files, creating folders, and manually adding those files to Deals. The "All Files" page shows all files across all deals, including files on no deals. Also important to note that files can be on multiple deals. We have columns for: Who uploaded it, source (which is curretly hardcoded i think to always say Uploaded, or I guess it is set to uploaded when I use the Upload feature), and folder id.
+
+The vision is something like this:
+
+I have a Deal with 20 documents on it. All of these are accessible from my All Files page.
+I have some loose documents that I manually uploaded, they are on no deals.
+I ALSO have files that are automatically pulled from email. We have this feature built in Lev today. For the sake of this prototype, we don't need to do the actual email attactment integration (I don't think at least). But we need a way to have files Appear in the database, tracked as saying "From Email with X". The owner in that case should probably still be you, the one who recieved that email with the attatchment. But also a way to say who it is from, and use that in certain places.
+When I Open my All Files page, I see the existing files as well as ones that were recently pulled from email! Those are sorted at the top, maybe with a red-dot icon like an inbox. It says "From email with Steve".
+Based on the Context of that email and the doc, such as identifying that the address of the deal os mentioned, we AUTO add it to that deal. When you see that relation of File <> Deal, it's clear that it was added to the deal by AI, not manually.
+-- The first time I see that, Lev is able to easily give me the ability to remove/reject that file from being added to the deal, which was done by AI.
+Then when I create a new deal, currently you'd just see a blank table and add files manually. Instead it would be a "Recommended" tab of my Deal Files (Resources) that uses AI to recommend files to add to this deal. Like files that are used on another deal for the same property, or files from email where the address is referenced. I can "Accept" adding those files to the deal, i don't have to do it manually!

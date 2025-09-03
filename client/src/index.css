@@ -1,0 +1,602 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tour Highlighting */
+@layer utilities {
+  .tour-highlight {
+    @apply relative outline outline-4 outline-offset-4 outline-primary animate-pulse;
+    z-index: 9999 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  }
+
+  .tour-overlay {
+    @apply fixed inset-0 bg-black/50 pointer-events-none;
+    z-index: 9998 !important;
+  }
+
+  .tour-action-tooltip::before {
+    content: '';
+    @apply absolute inset-0 -z-10;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.5) 100%);
+  }
+}
+
+/* Fix for table cells - prevent tour highlight from affecting table cells */
+table td:not(.tour-highlight) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Ensure table cells never get the blue border/outline */
+.table td,
+table tbody td {
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* AI Thinking Loader Animation */
+.ai-thinking-loader {
+  width: 30px;
+  aspect-ratio: 1;
+  position: relative;
+  color: #052e16;
+  /* green-950 color */
+  background:
+    linear-gradient(currentColor 0 0) 100% 0,
+    linear-gradient(currentColor 0 0) 0 100%;
+  background-size: 50.1% 50.1%;
+  background-repeat: no-repeat;
+  animation: ai-loader-0 1s infinite steps(1);
+}
+
+.ai-thinking-loader::before,
+.ai-thinking-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0 50% 50% 0;
+  background: currentColor;
+  transform: scale(var(--s, 1)) perspective(150px) rotateY(0deg);
+  transform-origin: bottom right;
+  animation: ai-loader-1 0.5s infinite linear alternate;
+}
+
+.ai-thinking-loader::after {
+  --s: -1, -1;
+}
+
+@keyframes ai-loader-0 {
+  0% {
+    transform: scaleX(1) rotate(0deg)
+  }
+
+  50% {
+    transform: scaleX(-1) rotate(-90deg)
+  }
+}
+
+@keyframes ai-loader-1 {
+  49.99% {
+    transform: scale(var(--s, 1)) perspective(150px) rotateX(-90deg);
+    filter: grayscale(0)
+  }
+
+  50% {
+    transform: scale(var(--s, 1)) perspective(150px) rotateX(-90deg);
+    filter: grayscale(0.8)
+  }
+
+  100% {
+    transform: scale(var(--s, 1)) perspective(150px) rotateX(-180deg);
+    filter: grayscale(0.8)
+  }
+}
+
+/* Mobile Chat Optimizations */
+@media (max-width: 640px) {
+
+  /* Ensure proper touch target sizes */
+  .mobile-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve text readability on mobile */
+  .mobile-text-sm {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  /* Optimize button spacing for mobile */
+  .mobile-button-group {
+    gap: 8px;
+  }
+
+  /* Prevent text selection on mobile UI elements */
+  .mobile-no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Safe area support for iOS devices */
+.safe-area-inset-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Hide scrollbars for horizontal scroll sections */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* Internet Explorer 10+ */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Safari and Chrome */
+}
+
+/* Smooth horizontal scrolling */
+.horizontal-scroll {
+  scroll-behavior: smooth;
+}
+
+:root {
+  /* Lev Brand Colors */
+  --green-950: hsl(179, 100%, 6%);
+  --green-900: #032E2C;
+  --green-800: hsl(178, 100%, 11%);
+  --green-700: #004A41;
+  --green-600: #015A49;
+  --green-500: #1C6F54;
+  --green-400: #3E9B70;
+  --green-300: #66CA9C;
+  --green-200: #95EFC6;
+  --green-100: #C6F4D9;
+  --green-50: #E0F9ED;
+  --green-25: #F5FFF9;
+
+  /* Accent Colors */
+  --blue-50: #D9EAFF;
+  --blue-500: #266DD3;
+  --gold-50: #FFEED4;
+  --gold-500: #CC9133;
+  --red-50: #FFE5E5;
+  --red-500: #FD4C14;
+  --purple-50: #EFEFFF;
+  --purple-600: #8574AD;
+
+  /* Tan Colors */
+  --tan-25: #FBFAF8;
+  --tan-50: #f8f5f1;
+  --tan-100: #eae2d6;
+  --tan-200: #e3d4c2;
+  --tan-300: #d9c2a5;
+  --tan-400: #ccb18d;
+  --tan-500: #bd9e75;
+  --tan-600: #b38f60;
+  --tan-700: #a37943;
+  --tan-800: #996d32;
+  --tan-900: #805620;
+  --tan-950: #6e4919;
+
+  --white: #ffffff;
+  --gray-25: #fcfcfc;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #e5e5e5;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-600: #525252;
+  --gray-700: #404040;
+  --gray-800: #262626;
+  --gray-900: #171717;
+  --gray-950: #0a0a0a;
+
+  /* ShadCN Default Variables */
+  --background: var(--white);
+  --foreground: var(--gray-900);
+  --muted: var(--tan-25);
+  --muted-foreground: var(--gray-700);
+  --popover: var(--white);
+  --popover-foreground: var(--gray-900);
+  --card: var(--white);
+  --card-foreground: var(--gray-900);
+  --border: var(--gray-200);
+  --input: var(--gray-200);
+  --primary: var(--green-950);
+  --primary-foreground: var(--white);
+  --secondary: var(--tan-50);
+  --secondary-foreground: var(--gray-900);
+  --accent: var(--tan-50);
+  --accent-foreground: var(--gray-900);
+  --destructive: var(--red-500);
+  --destructive-foreground: var(--white);
+  --ring: var(--green-900);
+  --radius: 0.5rem;
+
+  /* Sidebar specific variables */
+  --sidebar-background: var(--tan-25);
+  --sidebar-foreground: var(--gray-900);
+  --sidebar-primary: var(--green-950);
+  --sidebar-primary-foreground: var(--white);
+  --sidebar-accent: var(--tan-50);
+  --sidebar-accent-foreground: var(--gray-900);
+  --sidebar-border: var(--gray-100);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-weight: 400;
+  }
+}
+
+/* Custom Lev Brand Classes */
+@layer utilities {
+  .bg-background {
+    color: var(--green-950);
+  }
+
+  .text-gray-700 {
+    color: var(--gray-700);
+  }
+
+  .text-gray-600 {
+    color: var(--gray-600);
+  }
+
+  .text-gray-500 {
+    color: var(--gray-500);
+  }
+
+  .text-gray-400 {
+    color: var(--gray-400);
+  }
+
+  .text-gray-300 {
+    color: var(--gray-300);
+  }
+
+  .text-gray-200 {
+    color: var(--gray-200);
+  }
+
+  .text-gray-100 {
+    color: var(--gray-100);
+  }
+
+  .bg-green-950 {
+    background-color: var(--green-950);
+  }
+
+  .bg-green-800 {
+    background-color: var(--green-800);
+  }
+
+  .hover\:bg-green-800:hover {
+    background-color: var(--green-800);
+  }
+
+  .text-green-950 {
+    color: var(--green-950);
+  }
+
+  .text-green-900 {
+    color: var(--green-900);
+  }
+
+  .text-green-800 {
+    color: var(--green-800);
+  }
+
+  .hover\:text-green-800:hover {
+    color: var(--green-800);
+  }
+
+  .focus\:border-green-950:focus {
+    border-color: var(--green-950);
+  }
+
+  .text-green-700 {
+    color: var(--green-700);
+  }
+
+  .text-green-600 {
+    color: var(--green-600);
+  }
+
+  .text-green-500 {
+    color: var(--green-500);
+  }
+
+  .text-green-400 {
+    color: var(--green-400);
+  }
+
+  .text-green-300 {
+    color: var(--green-300);
+  }
+
+  .text-green-200 {
+    color: var(--green-200);
+  }
+
+  .text-green-100 {
+    color: var(--green-100);
+  }
+
+  .text-green-50 {
+    color: var(--green-50);
+  }
+
+  .text-green-25 {
+    color: var(--green-25);
+  }
+
+
+  .bg-green-950 {
+    background-color: var(--green-950);
+  }
+
+  .bg-green-900 {
+    background-color: var(--green-900);
+  }
+
+  .bg-green-800 {
+    background-color: var(--green-800);
+  }
+
+  .bg-green-700 {
+    background-color: var(--green-700);
+  }
+
+  .bg-green-600 {
+    background-color: var(--green-600);
+  }
+
+  .bg-green-500 {
+    background-color: var(--green-500);
+  }
+
+  .bg-green-400 {
+    background-color: var(--green-400);
+  }
+
+  .bg-green-300 {
+    background-color: var(--green-300);
+  }
+
+  .bg-green-200 {
+    background-color: var(--green-200);
+  }
+
+  .bg-green-100 {
+    background-color: var(--green-100);
+  }
+
+  .bg-green-50 {
+    background-color: var(--green-50);
+  }
+
+  .bg-green-25 {
+    background-color: var(--green-25);
+  }
+
+  .border-green-950 {
+    border-color: var(--green-950);
+  }
+
+  .border-green-900 {
+    border-color: var(--green-900);
+  }
+
+  .border-green-800 {
+    border-color: var(--green-800);
+  }
+
+  .border-green-700 {
+    border-color: var(--green-700);
+  }
+
+  .border-green-600 {
+    border-color: var(--green-600);
+  }
+
+  .border-green-500 {
+    border-color: var(--green-500);
+  }
+
+  .border-green-400 {
+    border-color: var(--green-400);
+  }
+
+  .border-green-300 {
+    border-color: var(--green-300);
+  }
+
+  .border-green-200 {
+    border-color: var(--green-200);
+  }
+
+  .border-green-100 {
+    border-color: var(--green-100);
+  }
+
+  .border-green-50 {
+    border-color: var(--green-50);
+  }
+
+  .border-green-25 {
+    border-color: var(--green-25);
+  }
+
+
+
+
+  .text-gold-500 {
+    color: var(--gold-500);
+  }
+
+  .text-gold-50 {
+    color: var(--gold-50);
+  }
+
+  .bg-gold-500 {
+    background-color: var(--gold-500);
+  }
+
+  .bg-gold-50 {
+    background-color: var(--gold-50);
+  }
+
+  .text-red-500 {
+    color: var(--red-500);
+  }
+
+  .text-red-50 {
+    color: var(--red-50);
+  }
+
+  .bg-red-500 {
+    background-color: var(--red-500);
+  }
+
+  .bg-red-50 {
+    background-color: var(--red-50);
+  }
+
+  .text-blue-500 {
+    color: var(--blue-500);
+  }
+
+  .text-blue-50 {
+    color: var(--blue-50);
+  }
+
+  .bg-blue-500 {
+    background-color: var(--blue-500);
+  }
+
+  .bg-blue-50 {
+    background-color: var(--blue-50);
+  }
+
+  .text-purple-600 {
+    color: var(--purple-600);
+  }
+
+  .text-purple-50 {
+    color: var(--purple-50);
+  }
+
+  .bg-purple-600 {
+    background-color: var(--purple-600);
+  }
+
+  .bg-purple-50 {
+    background-color: var(--purple-50);
+  }
+
+  .bg-tan-25 {
+    background-color: var(--tan-25);
+  }
+
+  .bg-tan-50 {
+    background-color: var(--tan-50);
+  }
+
+  .bg-tan-100 {
+    background-color: var(--tan-100);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .mobile-container {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Mobile touch targets */
+  @media (max-width: 768px) {
+    .mobile-touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Improve button sizes on mobile */
+    .mobile-button {
+      @apply px-4 py-3 text-base;
+    }
+
+    /* Better mobile table styling */
+    .mobile-table {
+      font-size: 14px;
+    }
+
+    .mobile-table th,
+    .mobile-table td {
+      padding: 8px 12px;
+    }
+  }
+}
+
+/* Demo mode styles - removed highlighting to not interfere with UI */

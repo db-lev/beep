@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Thinking - Orbital Dance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Arial', sans-serif;
+            color: #a7f3d0;
+        }
+
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            width: 80px;
+            height: 79px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .square-1,
+        .square-2 {
+            position: absolute;
+            width: 39px;
+            height: 39px;
+        }
+
+        .square-1 {
+            animation: orbit1 5s linear infinite;
+        }
+
+        .square-2 {
+            animation: orbit2 5s linear infinite;
+        }
+
+        @keyframes orbit1 {
+            0% { 
+                transform: rotate(0deg) translateX(15px) rotate(0deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: rotate(180deg) translateX(15px) rotate(-180deg);
+                opacity: 0.6;
+            }
+            100% { 
+                transform: rotate(360deg) translateX(15px) rotate(-360deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes orbit2 {
+            0% { 
+                transform: rotate(180deg) translateX(15px) rotate(-180deg);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: rotate(360deg) translateX(15px) rotate(-360deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: rotate(540deg) translateX(15px) rotate(-540deg);
+                opacity: 0.6;
+            }
+        }
+
+        .loading-text {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            animation: textFade 2s ease-in-out infinite;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: loadingDots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes textFade {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes loadingDots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6, 95, 70, 0.05) 0%, transparent 70%);
+            animation: ambientPulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes ambientPulse {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-container">
+        <div class="logo-container">
+            <svg class="square-1" width="39" height="39" viewBox="0 39 40 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M39.0245 39.2373L39.0303 39.2314C28.1979 50.0638 10.6368 50.0638 -0.195594 39.2314V58.8473V78.4631H39.0303V58.8473L39.0361 39.2431C39.0303 39.2314 39.0245 39.2314 39.0245 39.2373Z" fill="#065f46"/>
+            </svg>
+            <svg class="square-2" width="39" height="39" viewBox="0 0 40 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M39.8044 0H0.578563V19.6158L0.572754 39.22C0.578575 39.2258 0.584389 39.2258 0.584389 39.22L0.578563 39.2258C11.4109 28.3935 28.972 28.3935 39.8044 39.2258V19.61V0Z" fill="#064e3b"/>
+            </svg>
+        </div>
+        
+        <div class="loading-text">
+            AI thinking<span class="loading-dots"></span>
+        </div>
+    </div>
+</body>
+</html>

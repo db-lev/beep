@@ -1,0 +1,141 @@
+
+5 hours ago
+
+Show less
+
+Standardized type mapping logic
+No, I only fixed the bug by adding the missing "image" type to all 10 duplicate places. Let me now refactor this into a single function to eliminate the code duplication:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Mapped file type logic
+Let me create a single reusable function for type mapping and refactor all 10 occurrences to use it:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Decided on function replacement
+Now let me replace all 10 occurrences of the duplicate type mapping logic with calls to this function. First, let me find the pattern for one of them:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Decided on type mapping replacements
+Now let me replace all 10 occurrences with calls to the function. I'll do this efficiently by replacing each occurrence:
+
+
+Decided on specific replacements
+Let me try a more specific replacement by including more unique context:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Replaced all occurrences
+Good! Let me continue replacing the remaining occurrences. Let me find the next one:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Decided on next mapping
+Let me continue replacing the remaining occurrences:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Replaced remaining occurrences
+Let me continue by searching for the remaining occurrences to replace:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Planned type mapping replacements
+Let me continue replacing all remaining occurrences in one go. I'll replace multiple at once:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Replaced duplicate type mappings
+Let me continue replacing the remaining occurrences:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Found all remaining occurrences
+Let me continue finding and replacing the remaining occurrences. Let me look for the one in the Recent filter (default case):
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Found Deal Resources view occurrences
+Let me continue looking for the remaining occurrences in the Deal Resources view:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Replaced Deal Resources filter
+Let me replace the Deal Resources Recent filter occurrence:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Restarted Start application
+
+Replaced remaining occurrences
+Let me continue finding and replacing the remaining occurrences. Let me look for the Deal Resources "By Type" case:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Replaced remaining occurrences
+Let me replace the Deal Resources "By Type" inner folder case:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Found and replaced remaining occurrences
+Let me continue finding the remaining occurrences. Let me search for the ones near the end of the Deal Resources section:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Resolved replacement tasks
+Let me replace the remaining occurrences:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Replaced remaining occurrences
+Let me replace the last occurrence:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Found remaining "let displayType"
+Let me search for any remaining occurrences to ensure I've replaced them all:
+
+
+Opened client/src/components/vault/files-view.tsx
+
+Decided type mapping logic replacement
+Perfect! Found the last one. Let me replace it:
+
+
+Edited client/src/components/vault/files-view.tsx
+
+Refactored type mapping logic
+Excellent! I've successfully standardized the file type mapping into a single reusable function. Let me update the documentation to reflect this architectural improvement:
+
+
+Edited replit.md
+
+Standardized type mapping logic
+The agent has reported new progress:
+✓ Created single getDisplayType() function for file type mapping
+✓ Replaced all 10 duplicate type mapping occurrences
+✓ Image files now display with correct photo icon everywhere
+✓ Code is now DRY - only one place to update for new file types
+
+The insane code duplication has been eliminated. All file type mapping is now handled by a single function at the top of files-view.tsx.
+
+What would you like me to work on next?

@@ -1,0 +1,228 @@
+return (
+    <div>
+      {/* Deal Navigation - shared across all deal pages */}
+      <DealNavigation 
+        dealName={deal.name || "Deal"} 
+        dealAddress={deal.address || ""} 
+        activeTab="vault" 
+      />
+
+      {/* Hero Section with Cover Photo */}
+      <div 
+        className="h-48 bg-cover bg-center relative"
+        style={{ 
+          backgroundImage: `url(${heroImage})`,
+        }}
+      >
+        <div className="absolute inset-0 bg-black bg-opacity-30"></div>
+        <div className="absolute bottom-4 left-6">
+          <Button variant="ghost" className="text-white hover:bg-white/20">
+            <Play className="w-4 h-4 mr-2" />
+            View Presentation
+          </Button>
+        </div>
+        <div className="absolute bottom-4 right-6">
+          <Button variant="default">
+            Create New Vault
+          </Button>
+        </div>
+      </div>
+
+      {/* Header Row 1: Deal Info and Actions */}
+      <div className="bg-white px-6 py-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <h2 className="text-xl font-medium text-gray-900">{deal.name}</h2>
+            <DealStatusBadge />
+          </div>
+          <div className="flex items-center space-x-2">
+            <Button variant="ghost" size="sm">
+              <MoreHorizontal className="w-4 h-4 text-gray-500" />
+            </Button>
+            <Button variant="ghost" size="sm">
+              <Share className="w-4 h-4 mr-2 text-gray-500" />
+              Share
+            </Button>
+          </div>
+        </div>
+        {/* Header Row 2: Avatars */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center">
+            <div className="flex -space-x-1">
+              {users?.slice(0, 4).map((user: User) => (
+                <UserAvatar key={user.id} name={user.name} size="sm" />
+              ))}
+              {users && users.length > 4 && (
+                <div className="w-6 h-6 bg-gray-100 rounded-full border-2 border-white flex items-center justify-center">
+                  <span className="text-xs text-gray-600">+{users.length - 4}</span>
+                </div>
+              )}
+            </div>
+          </div>
+          <div>
+            {/* Empty for now */}
+          </div>
+        </div>
+      </div>
+
+      {/* Deal Room Content Navigation */}
+      <div className="bg-white border-b border-gray-200">
+        <div className="px-6 py-3">
+          <div className="flex items-center space-x-1">
+            {tabs.map((tab) => (
+              <Button
+                key={tab.id}
+                variant={activeTab === tab.id ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => setActiveTab(tab.id)}
+                className="flex items-center space-x-2"
+              >
+                <span>{tab.label}</span>
+                {tab.count && (
+                  <Badge variant="default" className="ml-1">
+                    {tab.count}
+                  </Badge>
+                )}
+              </Button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Content */}
+      {activeTab === "files" && (
+        <div className="min-h-screen bg-white">
+          {/* Top Navigation */}
+          <div className="px-6 py-4 bg-white">
+            <div className="flex items-center justify-between">
+              {/* Search */}
+              <div className="flex-1 max-w-2xl">
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <Input
+                    placeholder="Search"
+                    className="pl-10 bg-white border-gray-200 rounded-lg"
+                    data-testid="input-search"
+                  />
+                </div>
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="flex items-center space-x-3">
+                <Button 
+                  variant="ghost"
+                  size="sm" 
+                  data-testid="button-add-folder"
+                >
+                  <FolderPlus className="w-4 h-4" />
+                </Button>
+                <Button 
+                  variant="secondary"
+                  size="sm" 
+                  data-testid="button-add-content"
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add Content
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Breadcrumb Navigation */}
+          <div className="px-6 pb-2 bg-white">
+            <div className="flex items-center text-sm text-gray-400">
+              <button 
+                onClick={() => handleBreadcrumbClick(null)}
+                className="hover:text-gray-900 transition-colors"
+                data-testid="breadcrumb-all-files"
+              >
+                All Files
+              </button>
+              {currentFolder && (
+                <>
+                  <span className="mx-1">/</span>
+                  <span className="text-gray-900">{currentFolder}</span>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Filters */}
+          <div className="px-6 py-4 bg-white" style={{ display: 'none' }}>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-3">
+                {["Recent", "People", "Type", "Deal", "Source"].map((filter) => (
+                  <Button
+                    key={filter}
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => setActiveFilter(activeFilter === filter ? null : filter)}
+                    className="rounded-full px-4 py-2 text-sm"
+                    data-testid={`filter-${filter.toLowerCase()}`}
+                  >
+                    {filter}
+                  </Button>
+                ))}
+              </div>
+              
+              <div className="flex items-center space-x-2">
+                <Button
+                  variant={viewMode === "grid" ? "secondary" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("grid")}
+                  data-testid="view-grid"
+                >
+                  <Grid3X3 className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant={viewMode === "list" ? "secondary" : "ghost"}
+                  size="sm"
+                  onClick={() => setViewMode("list")}
+                  data-testid="view-list"
+                >
+                  <List className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </div>
+
+          {/* Files Table */}
+          <div>
+            <FilesDataTable 
+              data={tableData} 
+              onFileClick={handleFileClick}
+              currentFolder={currentFolder}
+              users={users}
+              showDealsColumn={false}
+            />
+          </div>
+
+          {/* File Preview Drawer */}
+          <FilePreview
+            file={previewFile}
+            isOpen={isPreviewOpen}
+            onClose={handlePreviewClose}
+            users={users || []}
+            deals={[deal]}
+          />
+        </div>
+      )}
+
+      {activeTab === "checklist" && (
+        <ChecklistPage dealId={deal?.id} />
+      )}
+
+      {activeTab === "deal-info" && (
+        <div className="px-6 py-8">
+          <div className="text-center text-muted-foreground">
+            <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <SlidersHorizontal className="w-8 h-8" />
+            </div>
+            <h3 className="text-lg font-medium text-foreground mb-2">Deal Information</h3>
+            <p>View comprehensive deal details and property information.</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

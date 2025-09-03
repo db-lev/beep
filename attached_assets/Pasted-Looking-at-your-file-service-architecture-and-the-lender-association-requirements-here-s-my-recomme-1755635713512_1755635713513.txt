@@ -1,0 +1,85 @@
+Looking at your file service architecture and the lender association requirements, here's my recommendation with complete table structures and detailed examples.
+
+## Recommended Hybrid Approach
+
+### Core Table Structures
+
+#### Files Table (Enhanced)
+```sql
+files (
+    file_id UUID PRIMARY KEY,
+    company_id INTEGER NOT NULL,
+    uploaded_by INTEGER,              -- Lev user who uploaded (can be NULL)
+    original_filename TEXT NOT NULL,
+    s3_key TEXT NOT NULL,
+    file_size BIGINT,
+    visibility TEXT,                  -- 'shared' or 'private'
+    source_type TEXT,                 -- 'internal', 'lender', 'email', 'vault_link', 'api'
+    source_entity_id INTEGER,         -- lender_id when source_type='lender'
+    source_metadata JSONB,            -- additional context about source
+    metadata JSONB,                   -- general file metadata
+    created_at TIMESTAMP DEFAULT NOW()
+)
+```
+
+#### File Entity References Table
+```sql
+file_entity_references (
+    id SERIAL PRIMARY KEY,
+    entity_id INTEGER NOT NULL,
+    entity_type TEXT NOT NULL,        -- 'deal', 'vault', 'lender', 'property'
+    file_id UUID NOT NULL,
+    reference_context JSONB,          -- additional context for this reference
+    created_by INTEGER,
+    created_at TIMESTAMP DEFAULT NOW(),
+    UNIQUE(entity_id, entity_type, file_id)
+)
+```
+
+### Example Scenarios - Files Table Entries
+
+| Example | file_id | company_id | uploaded_by | original_filename | s3_key | file_size | visibility | source_type | source_entity_id | source_metadata | metadata | created_at |
+|---------|---------|------------|-------------|-------------------|--------|-----------|------------|-------------|------------------|-----------------|----------|------------|
+| **1** - Lender uploads via authenticated link | f-0001 | 111 | NULL | term_sheet_bofa.pdf | companies/111/files/f-0001/term_sheet_bofa.pdf | 2048000 | shared | lender | 123 | {"vault_id": "v-01", "upload_link": "link-789", "lender_contact": "john@bofa.com"} | {"document_type": "term_sheet", "deal_id": "d-01"} | 2025-01-15 10:30:00 |
+| **2** - Anonymous vault upload link | f-0002 | 111 | NULL | term_sheet_wells.pdf | companies/111/files/f-0002/term_sheet_wells.pdf | 1536000 | shared | vault_link | NULL | {"vault_id": "v-01", "link_id": "link-456", "ip_address": "192.168.1.1", "inferred_lender": 124} | {"document_type": "term_sheet", "deal_id": "d-01"} | 2025-01-15 11:00:00 |
+| **3** - Email attachment from lender | f-0003 | 111 | u-aabb | term_sheet_chase.pdf | companies/111/files/f-0003/term_sheet_chase.pdf | 1024000 | shared | email | 125 | {"from": "sarah@chase.com", "to": "dave@lev.com", "email_subject": "Re: Wolf Lodge Deal", "email_date": "2025-01-15"} | {"document_type": "term_sheet", "deal_id": "d-01"} | 2025-01-15 14:00:00 |
+| **4** - Manual upload tagged to lender | f-0004 | 111 | u-aabb | term_sheet_citi.pdf | companies/111/files/f-0004/term_sheet_citi.pdf | 3072000 | shared | internal | 126 | {"upload_reason": "received_offline", "tagged_lender": 126} | {"document_type": "term_sheet", "deal_id": "d-01"} | 2025-01-15 15:30:00 |
+| **5** - Lender profile upload (no deal) | f-0005 | 111 | u-ccdd | lender_requirements.pdf | companies/111/files/f-0005/lender_requirements.pdf | 512000 | shared | internal | 127 | {"upload_location": "lender_profile", "lender_id": 127} | {"document_type": "lender_guidelines"} | 2025-01-15 16:00:00 |
+| **6** - Regular deal document (non-lender) | f-0006 | 111 | u-aabb | rent_roll.xlsx | companies/111/files/f-0006/rent_roll.xlsx | 4096000 | shared | internal | NULL | NULL | {"document_type": "rent_roll", "year": "2024"} | 2025-01-15 09:00:00 |
+
+### Example Scenarios - File Entity References Table
+
+| Example | id | entity_id | entity_type | file_id | reference_context | created_by | created_at |
+|---------|-----|-----------|-------------|---------|-------------------|------------|------------|
+| **1** - Deal reference | 1 | d-01 | deal | f-0001 | {"folder": "lender_docs", "submission_method": "vault_upload"} | NULL | 2025-01-15 10:30:00 |
+| **1** - Lender reference | 2 | 123 | lender | f-0001 | {"document_type": "term_sheet", "status": "submitted"} | NULL | 2025-01-15 10:30:00 |
+| **2** - Deal reference | 3 | d-01 | deal | f-0002 | {"folder": "lender_docs", "submission_method": "anonymous_link"} | NULL | 2025-01-15 11:00:00 |
+| **2** - Lender reference | 4 | 124 | lender | f-0002 | {"document_type": "term_sheet", "inferred": true} | NULL | 2025-01-15 11:00:00 |
+| **3** - Deal reference | 5 | d-01 | deal | f-0003 | {"folder": "lender_docs", "submission_method": "email"} | u-aabb | 2025-01-15 14:00:00 |
+| **3** - Lender reference | 6 | 125 | lender | f-0003 | {"document_type": "term_sheet", "email_from": "sarah@chase.com"} | u-aabb | 2025-01-15 14:00:00 |
+| **4** - Deal reference | 7 | d-01 | deal | f-0004 | {"folder": "lender_docs", "submission_method": "manual"} | u-aabb | 2025-01-15 15:30:00 |
+| **4** - Lender reference | 8 | 126 | lender | f-0004 | {"document_type": "term_sheet", "manually_tagged": true} | u-aabb | 2025-01-15 15:30:00 |
+| **5** - Lender reference only | 9 | 127 | lender | f-0005 | {"document_type": "lender_guidelines", "profile_document": true} | u-ccdd | 2025-01-15 16:00:00 |
+| **6** - Deal reference only | 10 | d-01 | deal | f-0006 | {"folder": "financial", "required": true} | u-aabb | 2025-01-15 09:00:00 |
+
+## Key Design Decisions
+
+### NULL Values Strategy
+- **uploaded_by**: NULL when file comes from external source (lender upload)
+- **source_entity_id**: NULL when source can't be directly identified (anonymous links)
+- **source_metadata**: NULL for standard internal uploads
+- **reference_context**: Stores submission method and other context
+
+### Source Type Values
+- `internal`: Uploaded by Lev user directly
+- `lender`: Uploaded by authenticated lender
+- `email`: Received via email
+- `vault_link`: Uploaded via vault sharing link
+- `api`: Uploaded via API integration
+
+### Benefits of This Approach
+1. **Complete provenance tracking** - Always know how a file entered the system
+2. **Flexible associations** - Files can belong to multiple entities
+3. **Maintains clean architecture** - Separation of concerns between storage and business logic
+4. **Supports all use cases** - From authenticated to anonymous uploads
+5. **Queryable relationships** - Easy to find all files from/for a lender

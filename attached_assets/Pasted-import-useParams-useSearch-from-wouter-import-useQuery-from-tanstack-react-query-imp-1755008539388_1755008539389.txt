@@ -1,0 +1,163 @@
+import { useParams, useSearch } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import { DealNavigation } from "@/components/layout/deal-navigation";
+import { DealVaultView } from "./deal-vault-view";
+import { DealVaultEdit } from "./deal-vault-edit";
+
+interface Deal {
+  id: string;
+  name: string;
+  address: string;
+  status: string;
+  createdAt: string;
+  loanAmount?: number;
+  loanType?: string;
+  transactionType?: string;
+  assetType?: string;
+}
+
+interface Vault {
+  id: string;
+  dealId: string;
+  name: string;
+  description: string;
+  status: string;
+  createdAt: string;
+}
+
+interface User {
+  id: string;
+  name: string;
+  email: string;
+}
+
+interface Lender {
+  id: string;
+  name: string;
+  type: string;
+  city?: string;
+  state?: string;
+  website?: string;
+  notes?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+interface Sponsor {
+  id: string;
+  name: string;
+  email?: string;
+  phone?: string;
+  company?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+interface VaultLender {
+  vaultId: string;
+  lenderId: string;
+  accessGrantedAt: Date;
+  accessExpiresAt?: Date;
+}
+
+export function DealVaultContainer() {
+  const params = useParams();
+  const dealId = params.id || ""; // Route uses :id not :dealId
+  const searchParams = new URLSearchParams(useSearch());
+  const [isEditMode, setIsEditMode] = useState(
+    searchParams.get("mode") === "edit",
+  );
+
+  // Fetch deal data
+  const { data: deal } = useQuery<Deal>({
+    queryKey: [`/api/deals/${dealId}`],
+    enabled: !!dealId,
+  });
+
+  // Fetch vault data
+  const { data: vaults } = useQuery<Vault[]>({
+    queryKey: [`/api/deals/${dealId}/vaults`],
+    enabled: !!dealId,
+  });
+  const vault = vaults?.[0];
+
+  // Fetch current user
+  const { data: users } = useQuery<User[]>({
+    queryKey: ["/api/users"],
+  });
+  const user = users?.[0];
+
+  // Fetch vault lenders
+  const { data: vaultLenders } = useQuery<VaultLender[]>({
+    queryKey: [`/api/vaults/${vault?.id}/lenders`],
+    enabled: !!vault?.id,
+  });
+
+  // Fetch all lenders
+  const { data: allLenders } = useQuery<Lender[]>({
+    queryKey: ["/api/lenders"],
+  });
+
+  // Fetch all sponsors
+  const { data: allSponsors } = useQuery<Sponsor[]>({
+    queryKey: ["/api/sponsors"],
+  });
+
+  // Update URL when mode changes without page reload
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (isEditMode) {
+      url.searchParams.set("mode", "edit");
+    } else {
+      url.searchParams.delete("mode");
+    }
+    window.history.replaceState({}, "", url.toString());
+  }, [isEditMode]);
+
+  if (!deal) {
+    return (
+      <div className="flex-1 flex items-center justify-center">
+        <div className="text-muted-foreground">Loading deal...</div>
+      </div>
+    );
+  }
+
+  // Edit mode renders immediately as full screen overlay
+  if (isEditMode) {
+    return (
+      <div className="fixed inset-0 bg-white z-[9999]">
+        <DealVaultEdit
+          deal={deal}
+          vault={vault}
+          user={user}
+          onExitEditMode={() => setIsEditMode(false)}
+        />
+      </div>
+    );
+  }
+
+  // View mode with navigation
+  return (
+    <div className="flex flex-col h-full">
+      {/* Deal Navigation shared across all deal pages */}
+      <DealNavigation
+        dealId={dealId}
+        dealName={deal.name}
+        dealAddress={deal.address}
+        dealStatus={deal.status}
+        activeTab="vault"
+      />
+
+      <DealVaultView
+        deal={deal}
+        vault={vault}
+        user={user}
+        vaultLenders={vaultLenders || []}
+        allLenders={allLenders || []}
+        allSponsors={allSponsors || []}
+        onEditMode={() => setIsEditMode(true)}
+      />
+    </div>
+  );
+}

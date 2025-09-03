@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Sponsor Data</title>
+</head>
+<body>
+    <h1>Checking Sponsor Data...</h1>
+    <pre id="output"></pre>
+    <script>
+        async function checkData() {
+            const output = document.getElementById('output');
+            
+            // Fetch files
+            const filesRes = await fetch('http://localhost:5000/api/files');
+            const files = await filesRes.json();
+            
+            // Fetch sponsors
+            const sponsorsRes = await fetch('http://localhost:5000/api/sponsors');
+            const sponsors = await sponsorsRes.json();
+            
+            // Fetch deals
+            const dealsRes = await fetch('http://localhost:5000/api/deals');
+            const deals = await dealsRes.json();
+            
+            output.textContent += "=== FILES WITH BORROWER SCOPE ===\n";
+            const borrowerFiles = files.filter(f => f.documentScope === 'borrower');
+            output.textContent += `Found ${borrowerFiles.length} borrower files:\n`;
+            borrowerFiles.forEach(f => {
+                output.textContent += `  - ${f.name}: scope=${f.documentScope}, type=${f.documentType}, dealIds=${f.dealIds}\n`;
+            });
+            
+            output.textContent += "\n=== SPONSORS ===\n";
+            sponsors.forEach(s => {
+                output.textContent += `  - ${s.name} (ID: ${s.id})\n`;
+            });
+            
+            output.textContent += "\n=== DEALS WITH SPONSORS ===\n";
+            deals.forEach(d => {
+                if (d.sponsorId) {
+                    const sponsor = sponsors.find(s => s.id === d.sponsorId);
+                    output.textContent += `  - Deal "${d.name}" -> Sponsor "${sponsor?.name || 'UNKNOWN'}"\n`;
+                }
+            });
+            
+            output.textContent += "\n=== AMPERE CAPITAL CHECK ===\n";
+            const ampere = sponsors.find(s => s.name === 'Ampere Capital');
+            if (ampere) {
+                output.textContent += `Ampere Capital found: ID=${ampere.id}\n`;
+                
+                // Find deals with Ampere
+                const ampereDeals = deals.filter(d => d.sponsorId === ampere.id);
+                output.textContent += `Ampere has ${ampereDeals.length} deals:\n`;
+                ampereDeals.forEach(d => {
+                    output.textContent += `  - ${d.name} (ID: ${d.id})\n`;
+                });
+                
+                // Find files for Ampere's deals
+                const ampereDealIds = ampereDeals.map(d => d.id);
+                const ampereFiles = borrowerFiles.filter(f => 
+                    f.dealIds && f.dealIds.some(id => ampereDealIds.includes(id))
+                );
+                output.textContent += `\nAmpere should have ${ampereFiles.length} borrower files:\n`;
+                ampereFiles.forEach(f => {
+                    output.textContent += `  - ${f.name}\n`;
+                });
+            } else {
+                output.textContent += "ERROR: Ampere Capital NOT FOUND in sponsors list!\n";
+            }
+        }
+        
+        checkData();
+    </script>
+</body>
+</html>

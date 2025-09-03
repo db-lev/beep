@@ -1,0 +1,62 @@
+Based on my thorough review of both table components, here's my assessment of the issues and what needs to be cleaned up:
+
+Major Issues Found:
+1. FILES-DATA-TABLE.TSX (Main Files Table) - Massively Overcomplicated
+1300+ lines of code for what should be a simple table component
+40+ properties in FileData type when most are unnecessary
+Mixing two different table implementations (regular files AND vault) in the same file
+Way too much inline conditional logic in cell renderers
+Specific Column Issues:
+
+Cell 1 (Name): Has 20+ lines of complex conditionals. Should be: icon, name, created date (with paperclip for email attachments, file count for folders)
+Cell 2 (Type): Complex DocumentTypeDropdown component when it should just display the type text (nothing for folders since they don't have types)
+Cell 4 (Access): 50+ lines of logic for what should be simple Shared/Public/Private with icons
+Cell 5 (Deals): Overly complex badge rendering with truncation logic
+Cell 6 (AI): 40+ lines for what should be: if addedByAI, show chip, else nothing
+2. VAULT-FILES-TABLE.TSX - Wrong Implementation
+Currently has:
+
+Dropdown menu with View/Download options
+Larger icons (h-5 w-5)
+Wrong column structure
+Border wrapper around table
+Should have:
+
+Smaller file icon
+Filename with size/type beneath in flex-row
+Download button (always visible)
+Preview icon (only on hover)
+NO border wrapper
+3. Table Styling Inconsistencies Across App
+Different tables using different approaches:
+
+files-data-table: Uses variant="tableheader" for headers
+vault-files-table: Uses variant="ghost" with manual styling
+lenders-data-table: Uses variant="ghost"
+Some tables have border rounded-lg wrapper, others have rounded-md border
+Inconsistent padding (px-2, px-4, px-6)
+4. Missing Reusable Components
+No standardized sortable header button component
+No standardized table wrapper
+Headers that aren't sortable should be plain text, not buttons
+What Needs to Be Done:
+1. Create Reusable Table Components
+SortableTableHeader: Shows up/down icon on hover for sortable columns
+TableHeader (non-button): Plain styled text for non-sortable columns
+StandardTableWrapper: Consistent wrapper without borders
+2. Simplify Files Data Table
+Reduce to ~200-300 lines max
+Extract complex logic to helper functions
+Simplify FileData type to only necessary fields
+Make cells straightforward without nested conditionals
+3. Fix Vault Table
+Remove dropdown menu
+Add simple download button and preview icon as described
+Make icons smaller
+Remove border wrapper
+4. Standardize All Tables
+Use consistent header styling (table-header variant for sortable, plain text for non-sortable)
+Remove all custom borders/wrappers
+Use consistent padding across all tables
+Apply same hover behavior for sortable headers
+The current implementation is way overcomplicated for what should be simple, clean data tables following ShadCN's data-table pattern. Every table should look and behave the same way with consistent styling and interactions.

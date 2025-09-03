@@ -1,0 +1,933 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lev Vault - Document Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand': {
+                            950: '#002120',
+                            900: '#003B39'
+                        },
+                        'mint': {
+                            100: '#CEF5E8',
+                            50: '#EEFCF7',
+                            25: '#F8FDFB'
+                        },
+                        'green': {
+                            400: '#3EB780',
+                            200: '#95EFC6'
+                        },
+                        'text': {
+                            dark: '#171717',
+                            body: '#404040',
+                            subheader: '#737373'
+                        },
+                        'bg': {
+                            white: '#FFFFFF',
+                            'off-white': '#FCFCFC',
+                            'light-gray': '#FAFAFA',
+                            'line-gray': '#E5E5E5'
+                        },
+                        'gold': {
+                            500: '#CC9133'
+                        },
+                        'red': {
+                            500: '#FE4A49'
+                        },
+                        'purple': {
+                            600: '#8574AD'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['IBM Plex Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-bg-light-gray font-sans">
+
+<!-- @COMPONENT: MainLayout -->
+<div class="flex h-screen">
+    <!-- @COMPONENT: Sidebar -->
+    <div class="w-64 bg-bg-white border-r border-bg-line-gray flex flex-col">
+        <!-- Platform Header -->
+        <div class="p-4 border-b border-bg-line-gray">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-brand-950 rounded flex items-center justify-center">
+                    <i class="fas fa-building text-bg-white text-sm"></i>
+                </div>
+                <span class="font-semibold text-text-dark">Platform</span>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-1 px-3 py-4 space-y-1">
+            <a href="#" class="flex items-center px-3 py-2 text-text-body hover:bg-mint-25 rounded-md transition-colors">
+                <i class="fas fa-handshake mr-3 w-4"></i>
+                <span>Deals</span>
+            </a>
+            
+            <!-- Vault Section - Active -->
+            <div class="space-y-1">
+                <a href="#" class="flex items-center px-3 py-2 text-brand-950 bg-mint-25 rounded-md font-medium">
+                    <i class="fas fa-folder-open mr-3 w-4"></i>
+                    <span>Vault</span>
+                </a>
+                <div class="ml-7 space-y-1">
+                    <a href="#" data-view="all-files" class="block px-3 py-1 text-text-subheader hover:text-text-dark text-sm cursor-pointer view-toggle active">All Files</a>
+                    <a href="#" data-view="deal-rooms" class="block px-3 py-1 text-text-subheader hover:text-text-dark text-sm cursor-pointer view-toggle">Deal Rooms</a>
+                </div>
+            </div>
+
+            <a href="#" class="flex items-center px-3 py-2 text-text-body hover:bg-mint-25 rounded-md transition-colors">
+                <i class="fas fa-network-wired mr-3 w-4"></i>
+                <span>Network</span>
+            </a>
+            
+            <a href="#" class="flex items-center px-3 py-2 text-text-body hover:bg-mint-25 rounded-md transition-colors">
+                <i class="fas fa-chart-line mr-3 w-4"></i>
+                <span>Market</span>
+            </a>
+        </nav>
+
+        <!-- Actions Section -->
+        <div class="px-3 py-4 border-t border-bg-line-gray">
+            <div class="text-xs font-medium text-text-subheader mb-2">Actions</div>
+            <a href="#" class="flex items-center px-3 py-2 text-text-body hover:bg-mint-25 rounded-md transition-colors text-sm">
+                <i class="fas fa-plus mr-3 w-4"></i>
+                <span>Create Deal</span>
+                <span class="ml-auto text-xs text-text-subheader">⌘ K</span>
+            </a>
+            <a href="#" class="flex items-center px-3 py-2 text-text-body hover:bg-mint-25 rounded-md transition-colors text-sm">
+                <i class="fas fa-search mr-3 w-4"></i>
+                <span>Search</span>
+                <span class="ml-auto text-xs text-text-subheader">⌘ K</span>
+            </a>
+        </div>
+
+        <!-- User Info -->
+        <div class="px-4 py-3 border-t border-bg-line-gray">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-user-circle text-gold-500 text-lg"></i>
+                <div class="text-sm">
+                    <div class="text-text-dark font-medium">Broker Name</div>
+                    <div class="text-text-subheader">broker@gmail.com</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Sidebar -->
+
+    <!-- @COMPONENT: MainContent -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="bg-bg-white border-b border-bg-line-gray px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-semibold text-text-dark view-title">Files</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search" class="pl-10 pr-4 py-2 border border-bg-line-gray rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-text-subheader"></i>
+                    </div>
+                    <button class="flex items-center px-4 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>
+                        Upload
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 overflow-auto">
+            <!-- @COMPONENT: FilesView -->
+            <div id="files-view" class="content-view active">
+                <!-- Filter Tabs -->
+                <div class="px-6 py-4 border-b border-bg-line-gray bg-bg-white">
+                    <div class="flex items-center space-x-6">
+                        <button class="text-text-body hover:text-text-dark border-b-2 border-transparent hover:border-green-400 pb-2">All</button>
+                        <button class="text-green-400 border-b-2 border-green-400 pb-2 font-medium">Recents</button>
+                        <button class="text-text-body hover:text-text-dark border-b-2 border-transparent hover:border-green-400 pb-2">By Deal</button>
+                        <button class="text-text-body hover:text-text-dark border-b-2 border-transparent hover:border-green-400 pb-2">By Sponsor</button>
+                        <div class="ml-auto flex items-center space-x-2">
+                            <button class="p-2 hover:bg-bg-light-gray rounded">
+                                <i class="fas fa-list text-text-subheader"></i>
+                            </button>
+                            <button class="p-2 hover:bg-bg-light-gray rounded">
+                                <i class="fas fa-th-large text-text-subheader"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File List -->
+                <div class="px-6 py-4">
+                    <div class="space-y-3">
+                        <!-- File Item 1 -->
+                        <div class="flex items-center justify-between p-4 bg-bg-white rounded-lg border border-bg-line-gray hover:shadow-sm transition-shadow">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-green-200 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-building text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-text-dark">Telluride Lodge</h3>
+                                    <p class="text-sm text-text-subheader">Offering Memorandum (OM) / Project Overview</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="text-sm text-text-subheader">Any lenders sent the deal</div>
+                                <div class="text-sm">
+                                    <div class="text-text-dark">May 8, 2025</div>
+                                    <div class="text-text-subheader">by Noah Freud</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex -space-x-1">
+                                        <div class="w-6 h-6 bg-purple-600 rounded-full border-2 border-white"></div>
+                                        <div class="w-6 h-6 bg-gold-500 rounded-full border-2 border-white"></div>
+                                        <div class="w-6 h-6 bg-green-400 rounded-full border-2 border-white"></div>
+                                        <div class="w-6 h-6 bg-red-500 rounded-full border-2 border-white"></div>
+                                    </div>
+                                    <button class="p-1 hover:bg-bg-light-gray rounded">
+                                        <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Item 2 -->
+                        <div class="flex items-center justify-between p-4 bg-bg-white rounded-lg border border-bg-line-gray hover:shadow-sm transition-shadow">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-green-200 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-building text-green-400"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-text-dark">5250 3rd Street</h3>
+                                    <p class="text-sm text-text-subheader">Offering Memorandum (OM) / Project Overview</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="text-sm text-text-subheader">Any lenders sent the deal</div>
+                                <div class="text-sm">
+                                    <div class="text-text-dark">May 8, 2025</div>
+                                    <div class="text-text-subheader">by Noah Freud</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-purple-600 rounded-full border-2 border-white"></div>
+                                    <button class="p-1 hover:bg-bg-light-gray rounded">
+                                        <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Item 3 -->
+                        <div class="flex items-center justify-between p-4 bg-bg-white rounded-lg border border-bg-line-gray hover:shadow-sm transition-shadow">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-pdf text-red-500"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-text-dark">Drivers License</h3>
+                                    <p class="text-sm text-text-subheader">in Telluride Lodge / Sponsor Info</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="flex items-center space-x-2">
+                                    <div class="px-2 py-1 bg-gold-100 text-gold-700 rounded text-xs font-medium">Requested Changes</div>
+                                </div>
+                                <div class="text-sm">
+                                    <div class="text-text-dark">May 8, 2025</div>
+                                    <div class="text-text-subheader">by Noah Freud</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-purple-600 rounded-full border-2 border-white"></div>
+                                    <button class="p-1 hover:bg-bg-light-gray rounded">
+                                        <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Item 4 -->
+                        <div class="flex items-center justify-between p-4 bg-bg-white rounded-lg border border-bg-line-gray hover:shadow-sm transition-shadow">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-pdf text-red-500"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-text-dark">Drivers License</h3>
+                                    <p class="text-sm text-text-subheader">in Telluride Lodge / Sponsor Info</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="text-sm text-text-subheader">Any lenders sent the deal</div>
+                                <div class="text-sm">
+                                    <div class="text-text-dark">May 8, 2025</div>
+                                    <div class="text-text-subheader">by Noah Freud</div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-purple-600 rounded-full border-2 border-white"></div>
+                                    <button class="p-1 hover:bg-bg-light-gray rounded">
+                                        <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: FilesView -->
+
+            <!-- @COMPONENT: DealRoomsView -->
+            <div id="deal-rooms-view" class="content-view hidden">
+                <div class="px-6 py-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-text-dark">Deal Rooms</h2>
+                        <button class="text-text-subheader hover:text-text-dark">View More</button>
+                    </div>
+
+                    <!-- Deal Rooms Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-8">
+                        <!-- Deal Room Card 1 -->
+                        <div class="bg-bg-white rounded-lg border border-bg-line-gray p-6 hover:shadow-lg transition-shadow cursor-pointer deal-room-card" data-deal="5250-3rd-street">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex space-x-1">
+                                    <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-circle text-white text-xs"></i>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gold-500 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-mountain text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-text-dark mb-2">Deal Room for 5250 3rd Street, San Francisco</h3>
+                                    <p class="text-sm text-text-subheader">Updated 19m ago • 25 Files</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deal Room Card 2 -->
+                        <div class="bg-bg-white rounded-lg border border-bg-line-gray p-6 hover:shadow-lg transition-shadow cursor-pointer deal-room-card" data-deal="telluride-lodge">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex space-x-1">
+                                    <div class="w-8 h-8 bg-green-400 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-tree text-white text-xs"></i>
+                                    </div>
+                                    <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-mountain text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-text-dark mb-2">Deal Room for Telluride Lodge</h3>
+                                    <p class="text-sm text-text-subheader">Updated 3d ago • 7 Files</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deal Room Card 3 -->
+                        <div class="bg-bg-white rounded-lg border border-bg-line-gray p-6 hover:shadow-lg transition-shadow cursor-pointer deal-room-card" data-deal="manhattan-plaza">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex space-x-1">
+                                    <div class="w-8 h-8 bg-brand-950 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-building text-white text-xs"></i>
+                                    </div>
+                                    <div class="w-8 h-8 bg-mint-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-chart-line text-green-400 text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-text-dark mb-2">Deal Room for Manhattan Plaza</h3>
+                                    <p class="text-sm text-text-subheader">Updated 1w ago • 42 Files</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deal Room Card 4 -->
+                        <div class="bg-bg-white rounded-lg border border-bg-line-gray p-6 hover:shadow-lg transition-shadow cursor-pointer deal-room-card" data-deal="brooklyn-heights">
+                            <div class="flex items-start space-x-4">
+                                <div class="flex space-x-1">
+                                    <div class="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-star text-white text-xs"></i>
+                                    </div>
+                                    <div class="w-8 h-8 bg-gold-500 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-crown text-white text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-text-dark mb-2">Deal Room for Brooklyn Heights Tower</h3>
+                                    <p class="text-sm text-text-subheader">Updated 2w ago • 18 Files</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Feed -->
+                    <div class="bg-bg-white rounded-lg border border-bg-line-gray">
+                        <div class="p-6 border-b border-bg-line-gray">
+                            <h3 class="font-semibold text-text-dark">Activity</h3>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <!-- Activity Item 1 -->
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-text-dark">
+                                        <span class="font-medium">Kevin Weaver</span> requested access to 
+                                        <span class="font-medium">Rent Roll</span>
+                                    </p>
+                                    <p class="text-xs text-text-subheader">Deal: Telluride Lodge • 5 mins ago</p>
+                                </div>
+                                <button class="px-3 py-1 bg-green-400 text-white text-xs rounded hover:bg-green-500">
+                                    Approve
+                                </button>
+                            </div>
+
+                            <!-- Activity Item 2 -->
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-green-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-upload text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-text-dark">
+                                        <span class="font-medium">Kevin Weaver</span> uploaded 
+                                        <span class="font-medium">Term Sheet</span>
+                                    </p>
+                                    <p class="text-xs text-text-subheader">Deal: Telluride Lodge • 5 mins ago</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-green-200 rounded flex items-center justify-center">
+                                        <i class="fas fa-file text-green-400 text-xs"></i>
+                                    </div>
+                                    <span class="text-xs text-text-subheader">Term Sheet.pdf</span>
+                                </div>
+                            </div>
+
+                            <!-- Activity Item 3 -->
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-gold-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-signature text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-text-dark">
+                                        <span class="font-medium">Kevin Weaver</span> signed 
+                                        <span class="font-medium">Appraisal Contract</span>
+                                    </p>
+                                    <p class="text-xs text-text-subheader">Deal: 5250 3rd Street • 5 mins ago</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 bg-red-100 rounded flex items-center justify-center">
+                                        <i class="fas fa-file-pdf text-red-500 text-xs"></i>
+                                    </div>
+                                    <span class="text-xs text-text-subheader">Signed</span>
+                                </div>
+                            </div>
+
+                            <!-- Activity Item 4 -->
+                            <div class="flex items-start space-x-3">
+                                <div class="w-8 h-8 bg-brand-950 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-eye text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-text-dark">
+                                        <span class="font-medium">Apex</span> viewed 
+                                        <span class="font-medium">Telluride Deal Room</span>
+                                    </p>
+                                    <p class="text-xs text-text-subheader">Deal: Telluride Lodge • 5 mins ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DealRoomsView -->
+
+            <!-- @COMPONENT: DealRoomDetail -->
+            <div id="deal-room-detail" class="content-view hidden">
+                <!-- Deal Room Header -->
+                <div class="bg-bg-white border-b border-bg-line-gray">
+                    <!-- Hero Section with Property Image -->
+                    <!-- A modern commercial building with glass facade in San Francisco -->
+                    <div class="h-48 bg-cover bg-center relative" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=600');">
+                        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                        <div class="absolute top-4 left-6">
+                            <div class="bg-mint-100 text-green-400 px-3 py-1 rounded-full text-sm font-medium">
+                                THIRD PART
+                            </div>
+                            <div class="mt-2 text-white text-4xl font-bold">3</div>
+                            <button class="mt-2 flex items-center text-white hover:text-mint-100">
+                                <i class="fas fa-play mr-2"></i>
+                                View Presentation
+                            </button>
+                        </div>
+                        <div class="absolute top-4 right-6">
+                            <button class="bg-brand-950 text-white px-4 py-2 rounded-lg hover:bg-brand-900">
+                                + Create New Room
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 right-6">
+                            <div class="bg-green-200 text-green-400 px-2 py-1 rounded text-sm">
+                                <i class="fas fa-eye mr-1"></i>
+                                Wells Fargo Deal Book
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deal Info Header -->
+                    <div class="px-6 py-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <h1 class="text-2xl font-semibold text-text-dark">520 5th Ave</h1>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">
+                                    <i class="fas fa-circle text-xs mr-1"></i>
+                                    Closing
+                                </span>
+                                <div class="flex -space-x-1">
+                                    <div class="w-8 h-8 bg-purple-600 rounded-full border-2 border-white"></div>
+                                    <div class="w-8 h-8 bg-gold-500 rounded-full border-2 border-white"></div>
+                                    <div class="w-8 h-8 bg-green-400 rounded-full border-2 border-white"></div>
+                                    <div class="w-8 h-8 bg-red-500 rounded-full border-2 border-white"></div>
+                                    <div class="w-8 h-8 bg-text-subheader rounded-full border-2 border-white flex items-center justify-center">
+                                        <span class="text-white text-xs">+5</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-2 text-text-subheader">
+                                    <span class="text-sm">Overview</span>
+                                    <span class="bg-text-subheader text-white rounded-full text-xs px-2 py-1">2</span>
+                                    <span class="text-sm">Outreach</span>
+                                    <span class="text-sm">Deal Room</span>
+                                    <span class="text-sm">Settings</span>
+                                </div>
+                                <button class="bg-brand-950 text-white px-4 py-2 rounded-lg hover:bg-brand-900">
+                                    Share
+                                </button>
+                                <button class="p-2 hover:bg-bg-light-gray rounded">
+                                    <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tab Navigation -->
+                        <div class="flex items-center space-x-8 mt-6">
+                            <button class="tab-button active flex items-center space-x-2 text-brand-950 border-b-2 border-brand-950 pb-2" data-tab="vault">
+                                <span>Vault</span>
+                                <span class="bg-brand-950 text-white rounded-full text-xs px-2 py-1">2</span>
+                            </button>
+                            <button class="tab-button text-text-subheader hover:text-text-dark border-b-2 border-transparent hover:border-green-400 pb-2" data-tab="checklist">
+                                <span>Checklist</span>
+                            </button>
+                            <button class="tab-button text-text-subheader hover:text-text-dark border-b-2 border-transparent hover:border-green-400 pb-2" data-tab="deal-info">
+                                <span>Deal Info</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vault Tab Content -->
+                <div id="vault-tab" class="tab-content">
+                    <!-- Search and Controls -->
+                    <div class="px-6 py-4 bg-bg-white border-b border-bg-line-gray">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <button class="p-2 hover:bg-bg-light-gray rounded">
+                                    <i class="fas fa-sliders-h text-text-subheader"></i>
+                                </button>
+                                <button class="p-2 hover:bg-bg-light-gray rounded">
+                                    <i class="fas fa-filter text-text-subheader"></i>
+                                </button>
+                                <div class="relative">
+                                    <input type="text" placeholder="Search" class="pl-10 pr-4 py-2 border border-bg-line-gray rounded-lg focus:outline-none focus:ring-2 focus:ring-green-400 w-80">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-text-subheader"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="flex items-center px-4 py-2 border border-bg-line-gray rounded-lg hover:bg-bg-light-gray">
+                                    <i class="fas fa-layer-group mr-2"></i>
+                                    Organize
+                                </button>
+                                <button class="flex items-center px-4 py-2 bg-green-400 text-white rounded-lg hover:bg-green-500">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    Add Content
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Table -->
+                    <div class="px-6 py-4">
+                        <div class="bg-bg-white rounded-lg border border-bg-line-gray overflow-hidden">
+                            <!-- Table Header -->
+                            <div class="border-b border-bg-line-gray bg-bg-light-gray px-6 py-3">
+                                <div class="grid grid-cols-12 gap-4 text-sm font-medium text-text-subheader uppercase tracking-wide">
+                                    <div class="col-span-4">ITEM</div>
+                                    <div class="col-span-2">ACCESS</div>
+                                    <div class="col-span-3">ACTIVITY</div>
+                                    <div class="col-span-2">DUE DATE</div>
+                                    <div class="col-span-1"></div>
+                                </div>
+                            </div>
+
+                            <!-- Expandable Section: Lender Application -->
+                            <div class="border-b border-bg-line-gray">
+                                <div class="px-6 py-4 cursor-pointer hover:bg-bg-light-gray section-toggle" data-section="lender-application">
+                                    <div class="grid grid-cols-12 gap-4 items-center">
+                                        <div class="col-span-4 flex items-center space-x-3">
+                                            <i class="fas fa-chevron-down text-text-subheader transition-transform"></i>
+                                            <i class="fas fa-diamond text-text-dark"></i>
+                                            <span class="font-medium text-text-dark">Lender Application</span>
+                                        </div>
+                                        <div class="col-span-8 flex justify-between items-center">
+                                            <div></div>
+                                            <div class="text-sm text-text-subheader">May 8, 2025</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Expanded Content -->
+                                <div class="section-content px-6" data-section="lender-application">
+                                    <!-- Property Financials -->
+                                    <div class="grid grid-cols-12 gap-4 items-center py-3 border-b border-bg-line-gray ml-6">
+                                        <div class="col-span-4 flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-green-200 rounded flex items-center justify-center">
+                                                <i class="fas fa-folder text-green-400 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-dark">Property Financials</div>
+                                                <div class="text-xs text-text-subheader">4 files</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <div class="flex -space-x-1">
+                                                <div class="w-6 h-6 bg-purple-600 rounded-full border-2 border-white"></div>
+                                                <div class="w-6 h-6 bg-gold-500 rounded-full border-2 border-white"></div>
+                                                <div class="w-6 h-6 bg-green-400 rounded-full border-2 border-white"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-3 flex items-center space-x-4">
+                                            <div class="flex items-center space-x-1">
+                                                <i class="fas fa-eye text-text-subheader text-sm"></i>
+                                                <span class="text-sm text-text-subheader">8</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1">
+                                                <i class="fas fa-comment text-text-subheader text-sm"></i>
+                                                <span class="text-sm text-text-subheader">2</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1">
+                                                <i class="fas fa-signature text-text-subheader text-sm"></i>
+                                                <span class="text-sm text-text-subheader">1</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <span class="text-sm text-text-dark">May 8, 2025</span>
+                                        </div>
+                                        <div class="col-span-1">
+                                            <button class="p-1 hover:bg-bg-light-gray rounded">
+                                                <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Entity Info -->
+                                    <div class="grid grid-cols-12 gap-4 items-center py-3 border-b border-bg-line-gray ml-6">
+                                        <div class="col-span-4 flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-blue-100 rounded flex items-center justify-center">
+                                                <i class="fas fa-file-alt text-blue-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-dark">Entity Info</div>
+                                                <div class="text-xs text-text-subheader">8 files</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <div class="flex -space-x-1">
+                                                <div class="w-6 h-6 bg-purple-600 rounded-full border-2 border-white"></div>
+                                                <div class="w-6 h-6 bg-gold-500 rounded-full border-2 border-white"></div>
+                                                <div class="w-6 h-6 bg-green-400 rounded-full border-2 border-white"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-3 flex items-center space-x-4">
+                                            <div class="flex items-center space-x-1">
+                                                <i class="fas fa-eye text-text-subheader text-sm"></i>
+                                                <span class="text-sm text-text-subheader">1</span>
+                                            </div>
+                                            <div class="flex items-center space-x-1">
+                                                <i class="fas fa-comment text-text-subheader text-sm"></i>
+                                                <span class="text-sm text-text-subheader">8</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <span class="text-sm text-text-dark">May 8, 2025</span>
+                                        </div>
+                                        <div class="col-span-1">
+                                            <button class="p-1 hover:bg-bg-light-gray rounded">
+                                                <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Telluride Lodge -->
+                                    <div class="grid grid-cols-12 gap-4 items-center py-3 ml-6">
+                                        <div class="col-span-4 flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-red-100 rounded flex items-center justify-center">
+                                                <i class="fas fa-file-pdf text-red-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-dark">Telluride Lodge</div>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="px-2 py-1 bg-gold-100 text-gold-700 rounded text-xs font-medium">Needs Signature</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <div class="w-6 h-6 bg-purple-600 rounded-full"></div>
+                                        </div>
+                                        <div class="col-span-3">
+                                            <span class="text-sm text-text-dark">May 8, 2025</span>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <span class="text-sm text-text-dark">May 8, 2025</span>
+                                        </div>
+                                        <div class="col-span-1">
+                                            <button class="p-1 hover:bg-bg-light-gray rounded">
+                                                <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expandable Section: Good Faith Deposit -->
+                            <div>
+                                <div class="px-6 py-4 cursor-pointer hover:bg-bg-light-gray section-toggle" data-section="good-faith-deposit">
+                                    <div class="grid grid-cols-12 gap-4 items-center">
+                                        <div class="col-span-4 flex items-center space-x-3">
+                                            <i class="fas fa-chevron-right text-text-subheader transition-transform"></i>
+                                            <i class="fas fa-diamond text-text-dark"></i>
+                                            <span class="font-medium text-text-dark">Good Faith Deposit</span>
+                                        </div>
+                                        <div class="col-span-8 flex justify-between items-center">
+                                            <div></div>
+                                            <div class="text-sm text-text-subheader">May 8, 2025</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Collapsed Content (hidden) -->
+                                <div class="section-content px-6 hidden" data-section="good-faith-deposit">
+                                    <div class="grid grid-cols-12 gap-4 items-center py-3 ml-6">
+                                        <div class="col-span-4 flex items-center space-x-3">
+                                            <div class="w-8 h-8 bg-red-100 rounded flex items-center justify-center">
+                                                <i class="fas fa-file-pdf text-red-500 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-dark">Wire Receipt</div>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="px-2 py-1 bg-gold-100 text-gold-700 rounded text-xs font-medium">Needs Review</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <div class="w-6 h-6 bg-purple-600 rounded-full"></div>
+                                        </div>
+                                        <div class="col-span-3">
+                                            <span class="text-sm text-text-dark">May 8, 2025</span>
+                                        </div>
+                                        <div class="col-span-2">
+                                            <span class="text-sm text-text-dark">May 8, 2025</span>
+                                        </div>
+                                        <div class="col-span-1">
+                                            <button class="p-1 hover:bg-bg-light-gray rounded">
+                                                <i class="fas fa-ellipsis-h text-text-subheader"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Tab Content (Hidden) -->
+                <div id="checklist-tab" class="tab-content hidden">
+                    <div class="px-6 py-8">
+                        <div class="text-center text-text-subheader">
+                            <i class="fas fa-tasks text-4xl mb-4"></i>
+                            <h3 class="text-lg font-medium text-text-dark mb-2">Checklist Management</h3>
+                            <p>Organize tasks and track progress through the deal lifecycle.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deal Info Tab Content (Hidden) -->
+                <div id="deal-info-tab" class="tab-content hidden">
+                    <div class="px-6 py-8">
+                        <div class="text-center text-text-subheader">
+                            <i class="fas fa-info-circle text-4xl mb-4"></i>
+                            <h3 class="text-lg font-medium text-text-dark mb-2">Deal Information</h3>
+                            <p>View comprehensive deal details and property information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DealRoomDetail -->
+        </main>
+    </div>
+    <!-- @END_COMPONENT: MainContent -->
+</div>
+<!-- @END_COMPONENT: MainLayout -->
+
+<!-- Context Menu for File Actions -->
+<div id="context-menu" class="fixed z-50 bg-bg-white border border-bg-line-gray rounded-lg shadow-lg py-2 hidden">
+    <button class="w-full px-4 py-2 text-left hover:bg-bg-light-gray text-sm">
+        <i class="fas fa-plus-circle mr-2"></i>
+        Add to Deal Room
+    </button>
+    <button class="w-full px-4 py-2 text-left hover:bg-bg-light-gray text-sm">
+        <i class="fas fa-share mr-2"></i>
+        Share
+    </button>
+    <button class="w-full px-4 py-2 text-left hover:bg-bg-light-gray text-sm">
+        <i class="fas fa-edit mr-2"></i>
+        Request Update
+    </button>
+    <button class="w-full px-4 py-2 text-left hover:bg-bg-light-gray text-sm border-t border-bg-line-gray">
+        <i class="fas fa-copy mr-2"></i>
+        Merge Duplicates
+    </button>
+</div>
+
+<script>
+(function() {
+    // Navigation between views
+    const viewToggles = document.querySelectorAll('.view-toggle');
+    const contentViews = document.querySelectorAll('.content-view');
+    const viewTitle = document.querySelector('.view-title');
+
+    viewToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Update active states
+            viewToggles.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Show corresponding view
+            const viewName = this.dataset.view;
+            contentViews.forEach(view => view.classList.add('hidden'));
+            
+            if (viewName === 'all-files') {
+                document.getElementById('files-view').classList.remove('hidden');
+                viewTitle.textContent = 'Files';
+            } else if (viewName === 'deal-rooms') {
+                document.getElementById('deal-rooms-view').classList.remove('hidden');
+                viewTitle.textContent = 'Deal Rooms';
+            }
+        });
+    });
+
+    // Deal room card interactions
+    const dealRoomCards = document.querySelectorAll('.deal-room-card');
+    dealRoomCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Hide other views
+            contentViews.forEach(view => view.classList.add('hidden'));
+            
+            // Show deal room detail
+            document.getElementById('deal-room-detail').classList.remove('hidden');
+            viewTitle.textContent = 'Deal Room';
+            
+            // Update navigation state
+            viewToggles.forEach(t => t.classList.remove('active'));
+        });
+    });
+
+    // Tab navigation in deal room detail
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const tabName = this.dataset.tab;
+            
+            // Update active tab button
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Show corresponding tab content
+            tabContents.forEach(content => {
+                if (content.id === `${tabName}-tab`) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        });
+    });
+
+    // Expandable sections in vault tab
+    const sectionToggles = document.querySelectorAll('.section-toggle');
+    sectionToggles.forEach(toggle => {
+        toggle.addEventListener('click', function() {
+            const sectionName = this.dataset.section;
+            const content = document.querySelector(`.section-content[data-section="${sectionName}"]`);
+            const chevron = this.querySelector('.fa-chevron-right, .fa-chevron-down');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                chevron.classList.remove('fa-chevron-right');
+                chevron.classList.add('fa-chevron-down');
+            } else {
+                content.classList.add('hidden');
+                chevron.classList.remove('fa-chevron-down');
+                chevron.classList.add('fa-chevron-right');
+            }
+        });
+    });
+
+    // Context menu for file actions
+    const contextMenu = document.getElementById('context-menu');
+    const ellipsisButtons = document.querySelectorAll('.fa-ellipsis-h');
+
+    ellipsisButtons.forEach(button => {
+        button.closest('button').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const rect = this.getBoundingClientRect();
+            contextMenu.style.left = `${rect.left - 150}px`;
+            contextMenu.style.top = `${rect.bottom + 5}px`;
+            contextMenu.classList.remove('hidden');
+        });
+    });
+
+    // Close context menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!contextMenu.contains(e.target)) {
+            contextMenu.classList.add('hidden');
+        }
+    });
+
+    // TODO: Implement file upload functionality
+    // TODO: Implement real-time activity updates
+    // TODO: Implement search and filtering logic
+    // TODO: Add drag-and-drop file organization
+    // TODO: Implement permission management
+    // TODO: Add notification system for status changes
+})();
+</script>
+
+</body>
+</html>
